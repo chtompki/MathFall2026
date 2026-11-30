@@ -1,0 +1,144 @@
+% Compile twice: pdflatex chaos_fractals_vcu.tex
+% VCU/VIPBG template adaptation; see README.md for provenance.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{vcuyellow}{HTML}{FDBD10}
+\definecolor{ink}{HTML}{171717}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=ink}
+\setbeamercolor{frametitle}{fg=vcuyellow,bg=black}
+\setbeamercolor{title}{fg=vcuyellow}
+\setbeamercolor{block title}{fg=ink,bg=vcuyellow!65}
+\setbeamercolor{block body}{fg=ink,bg=black!4}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{vcuyellow}$\blacktriangleright$}
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamertemplate{frametitle}{\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=.9cm,dp=.25cm,leftskip=.7cm]{frametitle}\insertframetitle\end{beamercolorbox}}
+\setbeamertemplate{footline}{\hbox to \paperwidth{\hspace{.65cm}\scriptsize Virginia Commonwealth University\hfill Chaos and Fractals\hspace{.45cm}\insertframenumber\hspace{.6cm}}\vspace{.13cm}\color{vcuyellow}\hrule height 2pt}
+\setbeamersize{text margin left=.7cm,text margin right=.7cm}
+\setlength{\parskip}{.2em}
+\AtBeginEnvironment{frame}{\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\src}[1]{\par\vfill{\scriptsize\color{black!60}#1}}
+\newcommand{\talknote}[2]{\note{\textbf{#1}\par #2}}
+\setbeameroption{hide notes}
+\title{Chaos and Fractals}
+\subtitle{Patterns from Simple Rules}
+\author{Hartwell Markham \and Rob Tompkins \and Rekik Ziku}
+\institute{Virginia Commonwealth University\\MATH 535: Dynamical Systems}
+\date{Class Project, Part 2}
+\begin{document}
+{\setbeamercolor{background canvas}{bg=black}
+\setbeamercolor{normal text}{fg=white}
+\begin{frame}[plain]
+\vspace{.5cm}
+{\color{vcuyellow}\small VIRGINIA COMMONWEALTH UNIVERSITY}\par
+\vspace{.7cm}
+{\color{vcuyellow}\Huge\bfseries Chaos and Fractals}\par
+{\color{white}\LARGE Patterns from Simple Rules}\par
+\vspace{.7cm}
+{\color{white}Hartwell Markham \quad Rob Tompkins \quad Rekik Ziku}\par
+\vspace{.3cm}
+{\color{white!75!black}\small MATH 535: Dynamical Systems \;|\; Class Project, Part 2}\par
+\vfill\color{vcuyellow}\rule{\linewidth}{2pt}
+\talknote{0:00--0:20 (20 seconds)}{How can a simple repeated rule produce a complicated pattern? We will look at two examples: a triangle built by random moves and a staircase produced by a rotating system. Both reveal structure at smaller and smaller scales.}
+\end{frame}}
+
+\begin{frame}{A triangle from three simple instructions}
+\begin{enumerate}
+\item Pick one of a triangle's three corners at random.
+\item Move halfway toward that corner and mark the point.
+\item Repeat.
+\end{enumerate}
+\centering\includegraphics[width=.86\linewidth,height=3.8cm,keepaspectratio]{assets/chaos_game.png}
+\src{Same experiment: 256 points on the left; 4,096 on the right.}
+\talknote{0:20--1:30 (70 seconds)}{Start at a corner of an equilateral triangle. Pick a corner at random, move halfway toward it, and leave a dot. Keep doing that. There is no instruction to draw a pattern or leave holes. Yet the dots begin to reveal the Sierpinski triangle. The left picture shows 256 moves, and the right shows 4096 moves from the same experiment. Point out the large empty triangle in the center, then the smaller empty triangles inside the three corner pieces. The choices are random, but the repeated halfway rule restricts where the points can go. More dots reveal more of the same structure.}
+\end{frame}
+
+\begin{frame}{Why does the pattern keep appearing?}
+\begin{columns}[T]
+\column{.49\textwidth}
+\textbf{Each move shrinks distances.}
+\begin{itemize}
+\item Moving halfway makes earlier differences smaller.
+\item The three possible moves produce three smaller copies.
+\end{itemize}
+\column{.47\textwidth}
+\textbf{Random choices explore the copies.}
+\begin{itemize}
+\item Repeated choices visit finer parts of the pattern.
+\item The limiting shape is called an \emph{attractor}.
+\end{itemize}
+\end{columns}
+\vspace{.35cm}
+\begin{block}{The mathematical guarantee, in words}
+For this triangle, an indefinitely continued random orbit gets arbitrarily close to every point of the attractor, with probability one.
+\end{block}
+\src{A special case of Barnsley--Vince (2011). A finite picture only shows a finite level of detail.}
+\talknote{1:30--2:25 (55 seconds)}{There are two reasons this works. First, moving halfway shrinks distances: if two points make the same move, the distance between them is cut in half. Each possible move puts a smaller copy of the triangle into one corner. Second, random selection keeps exploring those copies. The attractor is the limiting shape that these rules produce. A theorem guarantees that, for this example, an indefinitely continued random orbit gets arbitrarily close to every point of that shape with probability one. That does not mean a finite set of dots contains the whole triangle. It explains why the picture becomes more detailed as we continue.}
+\end{frame}
+
+\begin{frame}{A rotating system can lock into a rhythm}
+\textbf{Imagine a rotating pointer receiving a repeating push.}
+\begin{itemize}
+\item Change its natural advance per step, called the bias $\Omega$.
+\item Measure its average turns per step, called $W$.
+\item Over some ranges, the pointer keeps the same average rhythm.
+\end{itemize}
+\begin{block}{Example: one turn every two steps}
+\[\text{position }0\ \longrightarrow\ \tfrac12\ \longrightarrow\ 1
+\qquad\Rightarrow\qquad W=\tfrac12.\]
+A stable repeating motion can survive small changes in the bias.
+\end{block}
+\src{This is frequency locking. The project's model is the sine circle map at coupling $K=1$.}
+\talknote{2:25--3:35 (70 seconds)}{Our second example concerns a rotating system. Imagine a pointer going around a circle while receiving a repeating push. We vary how far it would naturally advance each step. We call that bias Omega. Then we measure the average number of turns per step, called W. A surprising thing can happen: changing the bias slightly does not change the average rhythm. For example, the pointer can make one complete turn every two steps, giving W equal to one half. In the project's model, zero goes to one half and then to one, which is back to the starting position on the circle. A stable repeating motion persists over a range of biases. This is called frequency locking, or synchronization.}
+\end{frame}
+
+\begin{frame}{Those locked rhythms make the Devil's staircase}
+\begin{columns}[c]
+\column{.64\textwidth}
+\includegraphics[width=\linewidth,height=4.7cm,keepaspectratio]{assets/devil_staircase.png}
+\column{.32\textwidth}
+\textbf{Read the graph}
+\begin{itemize}
+\item Across: bias $\Omega$.
+\item Up: average turns $W$.
+\item Flat steps: locked rhythms.
+\end{itemize}
+The large middle step is $W=\tfrac12$.
+\end{columns}
+\src{Project simulation. The dashed line shows the uncoupled case. Finer scans reveal additional small steps.}
+\talknote{3:35--4:40 (65 seconds)}{Here is the result of repeating that experiment at many bias values. Read the horizontal axis as the bias and the vertical axis as the average turns per step. Without the repeating push, we get the dashed diagonal: increasing the bias increases the average directly. With coupling, horizontal steps appear. On each step, the bias changes but the average rhythm stays fixed. The broad middle step corresponds to one turn every two steps. Other steps correspond to rhythms such as one turn every three steps. Smaller steps appear between larger ones, producing the Devil's staircase. This is a numerical picture at a finite resolution; it reveals some of those steps rather than every detail of the limiting object.}
+\end{frame}
+
+\begin{frame}{The connection: repeated rules, detail across scales}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{.45\linewidth}p{.48\linewidth}@{}}
+\toprule
+\textbf{The chaos game}&\textbf{The Devil's staircase}\\\midrule
+Randomly choose a halfway move.&Repeat a deterministic rotation rule.\\
+Smaller triangles repeat in the picture.&Smaller locking steps appear as bias varies.\\
+The fractal is a set of positions.&The fractal structure concerns the bias values between locking intervals.\\\bottomrule
+\end{tabular}
+\vspace{.25cm}
+\begin{block}{Takeaway}
+Simple repeated rules can create intricate structure.\par
+Fractal geometry alone does not prove chaotic behavior.
+\end{block}
+\src{Fractal dimension measures how the amount of detail grows as we look at smaller scales.}
+\talknote{4:40--5:30 (50 seconds)}{Both examples start with simple rules and produce structure across scales. In the chaos game, the pattern consists of positions in the plane. In the staircase example, we vary a parameter and find locking intervals of different sizes. The associated fractal set lies among the bias values left after removing the interiors of those intervals. Fractal dimension is a way to measure how detail grows as we look more closely, but we do not need its formal definition to see the connection. Finally, a fractal shape and chaotic motion are different ideas. A complicated-looking picture alone does not establish chaos.}
+\end{frame}
+
+\appendix
+\begin{frame}[noframenumbering]{Sources}
+\small
+\begin{itemize}
+\item H. Markham, R. Tompkins, R. Ziku. \emph{Chaos and Fractals: Patterns from Simple Rules}. Class Project, Part 2 (November 13, 2026). Figures from the supplied project files.
+\item S. H. Strogatz. \emph{Nonlinear Dynamics and Chaos}, Chapter 11.
+\item M. F. Barnsley and A. Vince. ``The chaos game on a general iterated function system.'' \emph{Ergodic Theory and Dynamical Systems} 31(4), 1073--1079 (2011).
+\item P. Bak. ``The Devil's staircase.'' \emph{Physics Today} 39(12), 38--45 (1986).
+\end{itemize}
+\vfill\scriptsize Black-and-gold styling adapted from the community VCU/VIPBG Beamer template; see README.md in the original source bundle.
+\end{frame}
+\end{document}
