@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,enumitem,tikz}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=.55em}
+\setlist[itemize]{leftmargin=1.6em,nosep}
+\begin{document}
+    \begin{center}
+        \textbf{MATH 556 -- TALK OUTLINE, TOPIC 17}\\[.5em]
+        {\Large\bfseries The Party Problem}\\[.3em]
+        Rob Tompkins
+    \end{center}
+    References are to West, Section~8.3.
+
+    \begin{enumerate}
+        \item \textbf{Motivating question (1 min)}
+        \begin{itemize}
+            \item How many people must be at a party to guarantee a group of three mutual
+            acquaintances or three mutual strangers? Assume that knowing someone is mutual.
+        \end{itemize}
+
+        \item \textbf{Definition and example (2 min)}
+        \begin{itemize}
+            \item Represent the people by the vertices of $K_n$. Color an edge red if its endpoints
+            know each other and blue if they are strangers.
+            \item Draw one all-red triangle and one mixed-color triangle. A \emph{monochromatic}
+            triangle has three edges of the same color.
+            \item $R(3,3)$ is the smallest $n$ for which every such coloring of $K_n$ has a
+            monochromatic triangle. West writes $R(3,3;2)$ (Definition~8.3.6, p.~380).
+        \end{itemize}
+
+        \item \textbf{Facts from class (1 min)}
+        \begin{itemize}
+            \item Each vertex of $K_6$ has degree five. By the pigeonhole principle,
+            at least three of its five incident edges have the same color.
+        \end{itemize}
+
+        \item \textbf{Theorem and proof (5 min)}
+
+        \textbf{Theorem.} $R(3,3)=6$. The six-person guarantee is West's
+        Proposition~8.3.1 (p.~378).
+
+        \smallskip
+        \textbf{Six suffice (3 min).} Pick a vertex $v$. After swapping color names
+        if necessary, suppose $va,vb,vc$ are red. Draw these three edges first.
+        If any of $ab,bc,ca$ is red, it forms a red triangle with $v$.
+        Otherwise, all three are blue, so $abc$ is a blue triangle.
+
+        \smallskip
+        \textbf{Five can fail (2 min).} Color the sides of a pentagon red and its
+        diagonals blue. The red edges form the cycle $1,2,3,4,5,1$, and the blue edges
+        form the cycle $1,3,5,2,4,1$. Neither $5$-cycle contains a triangle.
+        Deleting vertices preserves the absence of monochromatic triangles,
+        so this also gives counterexamples for smaller parties.
+        \begin{center}
+            \begin{tikzpicture}[scale=.82,every node/.style={font=\small}]
+                \foreach \i/\angle in {1/90,2/18,3/-54,4/-126,5/162} {
+                    \coordinate (v\i) at (\angle:1.25);
+                    \node at (\angle:1.56) {\i};
+                }
+                \draw[blue!75!black,dashed,thick] (v1)--(v3)--(v5)--(v2)--(v4)--cycle;
+                \draw[red!80!black,thick] (v1)--(v2)--(v3)--(v4)--(v5)--cycle;
+                \foreach \i in {1,...,5} \fill (v\i) circle (2pt);
+            \end{tikzpicture}
+        \end{center}
+
+        \item \textbf{Back to the party; wrap-up (1 min)}
+        \begin{itemize}
+            \item In the five-person example, each person knows exactly their two neighbors
+            around the table. With six people, some triple must be mutual acquaintances
+            or mutual strangers.
+        \end{itemize}
+    \end{enumerate}
+
+    \textbf{Total about 10 minutes.} If running long, skip the mixed-color example.
+\end{document}

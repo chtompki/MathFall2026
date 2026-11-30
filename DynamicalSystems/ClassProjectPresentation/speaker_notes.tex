@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+
+\usepackage[T1]{fontenc}
+
+\usepackage{lmodern,hyperref}
+
+\title{Chaos and Fractals: Speaker Notes}
+
+\author{Hartwell Markham, Rob Tompkins, Rekik Ziku}
+
+\date{Ten-minute presentation}
+
+\begin{document}
+
+\maketitle
+
+Main talk: ten slides, exactly ten minutes of planned speaking time. Backup slides are for questions. Rehearse with the figures visible; timings allow for pointing and pauses.
+
+\section*{Slide 1: Opening}
+
+\textbf{0:00--0:20 (20 seconds)}
+
+Our question is how repeated simple rules produce geometry across scales. We compare two examples: a randomly generated triangle and frequency locking in a circle map. The first produces a fractal in state space; the second reveals fractal organization in parameter space.
+
+\section*{Slide 2: How large is a fractal?}
+
+\textbf{0:20--1:05 (45 seconds)}
+
+Start by distinguishing three meanings of size. The Cantor set contains uncountably many points, yet its length is zero. At stage k there are two to the k intervals, each of length three to the minus k. Counting boxes gives log two over log three. Dimension measures how detail scales, rather than simply counting points or measuring length. These distinctions will help us interpret both numerical experiments.
+
+\section*{Slide 3: The chaos game: choose a vertex and move halfway}
+
+\textbf{1:05--2:10 (65 seconds)}
+
+Take an equilateral triangle and begin at one vertex. Choose one of its three vertices uniformly, move halfway toward it, and repeat. The left plot has only 256 points; the right uses the first 4096 points from the same run. The empty central triangles persist, while smaller corner copies become visible. Each map shrinks distances by one half. Applying all three maps to a filled triangle keeps three half-sized corner triangles. Repeating that set operation leaves the Sierpinski triangle. Randomness selects which allowed move to make, but the maps determine the geometry.
+
+\section*{Slide 4: Why does a random orbit recover the attractor?}
+
+\textbf{2:10--3:35 (85 seconds)}
+
+The theorem makes the picture precise. A proper metric space is one in which closed bounded sets are compact, as in Euclidean space. The Hausdorff distance compares entire sets in both directions. The theorem assumes a compact attractor, a starting point in its basin, and a uniform positive lower bound on each map's conditional probability. The proof has two parts. Attraction keeps late points near the attractor. To show coverage, fix a small target neighborhood. Continuity and compactness give a finite bound L on the number of moves needed to reach it from the region containing late iterates. The chance of following a suitable word is at least p to the L. Repeatedly missing the target therefore has probability tending to zero. A countable family of targets yields dense tails. Independence is not required. For our triangle, the starting point is already on A, so every infinite tail is dense in A almost surely. This is not an error bound for a finite random picture.
+
+\section*{Slide 5: A second rule: the sine circle map}
+
+\textbf{3:35--4:40 (65 seconds)}
+
+Now replace random map selection with a deterministic circle map. The bias Omega gives the advance without coupling, and K controls a periodic modulation. A circle coordinate is taken modulo one, but reducing everything modulo one would erase the full turns. The lift keeps those turns on the real line. The winding number is total lifted displacement divided by elapsed iterations in the limit. With no coupling it equals Omega. At K equals one, the lift is increasing and commutes with translation by one. These properties guarantee a winding number independent of the initial phase; the detailed argument is in the backup slides.
+
+\section*{Slide 6: Frequency locking creates a plateau}
+
+\textbf{4:40--5:50 (70 seconds)}
+
+The staircase comes from frequency locking. If an orbit makes p full turns in q iterations and repeats on the circle, its average advance is p over q. At Omega one half, zero maps to one half, then to one. On the circle this is a period-two orbit. Its multiplier is the product of the derivatives along the cycle, which here is zero, so it is strongly attracting. The equation defining this cycle has a nonzero derivative with respect to phase because lambda is not one. The implicit function theorem therefore lets the cycle continue as Omega changes slightly. The orbit's points move, but its winding number stays one half. That persistence creates the width of the central plateau.
+
+\section*{Slide 7: The numerical Devil's staircase}
+
+\textbf{5:50--6:50 (60 seconds)}
+
+The dashed line shows uncoupled motion. Coupling reorganizes the smooth diagonal into plateaus at rational winding numbers, including one half, one third, and two thirds. The simulation sweeps 3001 biases, discards 4096 steps, and averages the next 16384 increments. The central half-locking step is detected over the displayed interval of grid points. Those numbers are grid estimates, not exact boundaries. Monotonicity of the lift gives a finite-window error bound of one over the averaging length, about six times ten to the minus five in exact arithmetic. The picture supports the locking mechanism, but a finite grid cannot establish the full measure-theoretic structure of the limiting staircase.
+
+\section*{Slide 8: Where is the fractal in each example?}
+
+\textbf{6:50--7:55 (65 seconds)}
+
+The location of the fractal is the key distinction. For the chaos game it is the attractor in the plane. Three copies at half the scale give dimension log three over log two, approximately 1.585. The sampled orbit is countable, even though its closure is an uncountable set. For the staircase, the fractal set being measured is on the parameter axis: remove the interiors of all locking intervals and examine what remains. Bak reports a dimension near 0.87 for this residual set. That is not the dimension of the staircase graph. Our finite scan resolves only some of the locking intervals, so it does not independently verify Bak's estimate.
+
+\section*{Slide 9: One framework: evolve a set, then observe it}
+
+\textbf{7:55--9:00 (65 seconds)}
+
+The project packages both examples into a common language. A relation says which transitions are allowed, and its action on a set collects every possible next state. Repeating that set update and then applying an observation map gives the visible object. For the triangle, the allowed transitions are the three contractions and the observation simply reads out position. For the circle map, keep one orbit at each bias and augment the state with the elapsed iteration count and accumulated displacement. The observation returns bias and mean advance. The resulting graphs approach the staircase. This unifies the computational procedure while preserving the distinction between an attractor and a graph of long-time observations.
+
+\section*{Slide 10: Simple rules produce structure across scales}
+
+\textbf{9:00--10:00 (60 seconds)}
+
+There are three takeaways. First, a single random orbit can reveal a mathematically precise attractor when attraction and adequate exploration hold. Second, deterministic dynamics can organize parameter space into robust rational locking regions. Third, fractal dimension measures limiting geometry, while every numerical picture has a finite resolution. Randomness, fractality, and dynamical chaos are different concepts: none should be inferred solely from a complicated-looking plot. Our common perspective is to evolve simple rules, observe the resulting sets, and identify both the structure that survives at finer scales and the limits of what the computation establishes. Thank you.
+
+\end{document}

@@ -1,0 +1,275 @@
+% Compile twice: pdflatex chaos_fractals_vcu.tex
+% VCU/VIPBG template adaptation; see README.md for provenance.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{vcuyellow}{HTML}{FDBD10}
+\definecolor{ink}{HTML}{171717}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=ink}
+\setbeamercolor{frametitle}{fg=vcuyellow,bg=black}
+\setbeamercolor{title}{fg=vcuyellow}
+\setbeamercolor{block title}{fg=ink,bg=vcuyellow!65}
+\setbeamercolor{block body}{fg=ink,bg=black!4}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{vcuyellow}$\blacktriangleright$}
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamertemplate{frametitle}{\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=.9cm,dp=.25cm,leftskip=.7cm]{frametitle}\insertframetitle\end{beamercolorbox}}
+\setbeamertemplate{footline}{\hbox to \paperwidth{\hspace{.65cm}\scriptsize Virginia Commonwealth University\hfill Chaos and Fractals\hspace{.45cm}\insertframenumber\hspace{.6cm}}\vspace{.13cm}\color{vcuyellow}\hrule height 2pt}
+\setbeamersize{text margin left=.7cm,text margin right=.7cm}
+\setlength{\parskip}{.2em}
+\AtBeginEnvironment{frame}{\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\src}[1]{\par\vfill{\scriptsize\color{black!60}#1}}
+\newcommand{\talknote}[2]{\note{\textbf{#1}\par #2}}
+\setbeameroption{hide notes}
+\title{Chaos and Fractals}
+\subtitle{Patterns from Simple Rules}
+\author{Hartwell Markham \and Rob Tompkins \and Rekik Ziku}
+\institute{Virginia Commonwealth University\\MATH 535: Dynamical Systems}
+\date{Class Project, Part 2}
+\begin{document}
+% 1: 0:00--0:20
+{\setbeamercolor{background canvas}{bg=black}
+\setbeamercolor{normal text}{fg=white}
+\begin{frame}[plain]
+\vspace{.5cm}
+{\color{vcuyellow}\small VIRGINIA COMMONWEALTH UNIVERSITY}\par
+\vspace{.7cm}
+{\color{vcuyellow}\Huge\bfseries Chaos and Fractals}\par
+{\color{white}\LARGE Patterns from Simple Rules}\par
+\vspace{.7cm}
+{\color{white}Hartwell Markham \quad Rob Tompkins \quad Rekik Ziku}\par
+\vspace{.3cm}
+{\color{white!75!black}\small MATH 535: Dynamical Systems \;|\; Class Project, Part 2}\par
+\vfill\color{vcuyellow}\rule{\linewidth}{2pt}
+\talknote{0:00--0:20 (20 seconds)}{Our question is how repeated simple rules produce geometry across scales. We compare two examples: a randomly generated triangle and frequency locking in a circle map. The first produces a fractal in state space; the second reveals fractal organization in parameter space.}
+\end{frame}}
+% 2: 0:20--1:05
+\begin{frame}{How large is a fractal?}
+\begin{columns}[T]
+\column{.52\textwidth}
+\textbf{The middle-thirds Cantor set}
+\begin{itemize}
+\item Uncountably many points.
+\item Zero total length.
+\item A dimension strictly between 0 and 1.
+\end{itemize}
+\column{.44\textwidth}
+\begin{tikzpicture}[x=4.6cm,y=.6cm]
+\foreach \level in {0,...,3}{
+\pgfmathtruncatemacro{\last}{2^\level-1}
+\foreach \j in {0,...,\last}{
+\pgfmathsetmacro{\start}{0}
+\foreach \b in {0,...,3}{
+\ifnum\b<\level
+\pgfmathsetmacro{\start}{\start+2*mod(floor(\j/2^\b),2)/3^(\b+1)}
+\global\let\start\start
+\fi}
+\pgfmathsetmacro{\finish}{\start+1/3^\level}
+\draw[line width=3pt,black] (\start,-\level)--(\finish,-\level);
+}}
+\end{tikzpicture}
+\end{columns}
+\begin{block}{Box dimension counts detail as scale shrinks}
+\[d_B=\lim_{\varepsilon\to0}\frac{\log N(\varepsilon)}{\log(1/\varepsilon)},
+\qquad d_B(C)=\frac{\log2}{\log3}\approx0.631.\]
+\end{block}
+\src{Strogatz, Chapter 11. Here $N(\varepsilon)$ counts occupied mesh boxes; the limit is used when it exists.}
+\talknote{0:20--1:05 (45 seconds)}{Start by distinguishing three meanings of size. The Cantor set contains uncountably many points, yet its length is zero. At stage k there are two to the k intervals, each of length three to the minus k. Counting boxes gives log two over log three. Dimension measures how detail scales, rather than simply counting points or measuring length. These distinctions will help us interpret both numerical experiments.}
+\end{frame}
+% 3
+\begin{frame}{The chaos game: choose a vertex and move halfway}
+\[f_i(x)=\tfrac12(x+v_i),\qquad x_{n+1}=f_{I_{n+1}}(x_n),\qquad
+\mathbb P(I_{n+1}=i)=\tfrac13.\]
+\centering\includegraphics[width=.86\linewidth,height=4.25cm,keepaspectratio]{assets/chaos_game.png}
+\par\raggedright
+\textbf{Three contraction maps, one recognizable attractor.}
+\src{Project experiment: the first 256 and 4,096 points of the same seeded orbit, starting at a vertex.}
+\talknote{1:05--2:10 (65 seconds)}{Take an equilateral triangle and begin at one vertex. Choose one of its three vertices uniformly, move halfway toward it, and repeat. The left plot has only 256 points; the right uses the first 4096 points from the same run. The empty central triangles persist, while smaller corner copies become visible. Each map shrinks distances by one half. Applying all three maps to a filled triangle keeps three half-sized corner triangles. Repeating that set operation leaves the Sierpinski triangle. Randomness selects which allowed move to make, but the maps determine the geometry.}
+\end{frame}
+% 4
+\begin{frame}{Why does a random orbit recover the attractor?}
+\begin{block}{Barnsley--Vince: the conclusion}
+For continuous maps on a proper metric space with compact attractor $A$, start in its basin and give every map conditional probability at least $p>0$. Then, almost surely,
+\[d_H\!\left(\overline{\{x_n:n\ge N\}},A\right)\longrightarrow0.\]
+\end{block}
+\begin{enumerate}
+\item \textbf{Approach:} attraction brings late iterates close to $A$.
+\item \textbf{Explore:} finite words of maps reach neighborhoods throughout $A$.
+\item \textbf{Repeat:} missing a target for $k$ suitable blocks has probability
+\[(1-p^L)^k\longrightarrow0.\]
+\end{enumerate}
+\src{Barnsley--Vince (2011), Theorem 1. Proper means closed bounded sets are compact. Full assumptions: backup slide.}
+\talknote{2:10--3:35 (85 seconds)}{The theorem makes the picture precise. A proper metric space is one in which closed bounded sets are compact, as in Euclidean space. The Hausdorff distance compares entire sets in both directions. The theorem assumes a compact attractor, a starting point in its basin, and a uniform positive lower bound on each map's conditional probability. The proof has two parts. Attraction keeps late points near the attractor. To show coverage, fix a small target neighborhood. Continuity and compactness give a finite bound L on the number of moves needed to reach it from the region containing late iterates. The chance of following a suitable word is at least p to the L. Repeatedly missing the target therefore has probability tending to zero. A countable family of targets yields dense tails. Independence is not required. For our triangle, the starting point is already on A, so every infinite tail is dense in A almost surely. This is not an error bound for a finite random picture.}
+\end{frame}
+% 5
+\begin{frame}{A second rule: the sine circle map}
+\[x_{n+1}=F_\Omega(x_n)=x_n+\Omega+\frac{K}{2\pi}\sin(2\pi x_n).\]
+\begin{columns}[T]
+\column{.48\textwidth}
+\textbf{The parameters}
+\begin{itemize}
+\item $\Omega$: uncoupled advance per step.
+\item $K$: strength of the periodic term.
+\item We study critical coupling $K=1$.
+\end{itemize}
+\column{.48\textwidth}
+\textbf{The observable}
+\[W(\Omega)=\lim_{n\to\infty}\frac{F_\Omega^n(x_0)-x_0}{n}.\]
+$W$ is the average number of turns per iteration.
+\end{columns}
+\begin{block}{Keep track of complete turns}
+The circle phase is $x\bmod1$; the lift $x\in\mathbb R$ records the full displacement.
+\end{block}
+\src{Bak (1986); project Sections 2.1--2.2. At $K=0$, the reference curve is simply $W=\Omega$.}
+\talknote{3:35--4:40 (65 seconds)}{Now replace random map selection with a deterministic circle map. The bias Omega gives the advance without coupling, and K controls a periodic modulation. A circle coordinate is taken modulo one, but reducing everything modulo one would erase the full turns. The lift keeps those turns on the real line. The winding number is total lifted displacement divided by elapsed iterations in the limit. With no coupling it equals Omega. At K equals one, the lift is increasing and commutes with translation by one. These properties guarantee a winding number independent of the initial phase; the detailed argument is in the backup slides.}
+\end{frame}
+% 6
+\begin{frame}{Frequency locking creates a plateau}
+\small
+\begin{block}{A periodic orbit fixes the average advance}
+\[F_\Omega^q(x_*)=x_*+p\qquad\Longrightarrow\qquad W=\frac pq.\]
+\end{block}
+At $\Omega=\tfrac12$ and $K=1$:
+\[0\ \xrightarrow{F}\ \tfrac12\ \xrightarrow{F}\ 1,
+\qquad W=\tfrac12.\]
+The cycle multiplier is
+\[\lambda=(F^2)'(0)=(1+\cos0)(1+\cos\pi)=0.\]
+\begin{itemize}
+\item $0\le\lambda<1$: the cycle attracts nearby phases.
+\item $\lambda\ne1$: the cycle persists under small changes in $\Omega$.
+\end{itemize}
+\src{Project Section 2.1. Persistence follows from the implicit function theorem applied to $F_\Omega^q(x)-x-p=0$.}
+\talknote{4:40--5:50 (70 seconds)}{The staircase comes from frequency locking. If an orbit makes p full turns in q iterations and repeats on the circle, its average advance is p over q. At Omega one half, zero maps to one half, then to one. On the circle this is a period-two orbit. Its multiplier is the product of the derivatives along the cycle, which here is zero, so it is strongly attracting. The equation defining this cycle has a nonzero derivative with respect to phase because lambda is not one. The implicit function theorem therefore lets the cycle continue as Omega changes slightly. The orbit's points move, but its winding number stays one half. That persistence creates the width of the central plateau.}
+\end{frame}
+% 7
+\begin{frame}{The numerical Devil's staircase}
+\begin{columns}[c]
+\column{.61\textwidth}
+\includegraphics[width=\linewidth,height=3.9cm,keepaspectratio]{assets/devil_staircase.png}
+\column{.36\textwidth}
+\textbf{Project sweep}
+\begin{itemize}
+\item 3,001 bias values on $[0,1]$.
+\item Discard 4,096 steps.
+\item Average 16,384 increments.
+\end{itemize}
+\textbf{Central step}\par
+$W\approx\tfrac12$ at grid points\par
+$0.463333\le\Omega\le0.536667$.
+\end{columns}
+\textbf{Horizontal steps show locking; smaller steps repeat the pattern.}
+\src{Project data. Grid interval is an estimate, not exact plateau endpoints. Finite-window error: $\le1/16384\approx6.11\times10^{-5}$ in exact arithmetic.}
+\talknote{5:50--6:50 (60 seconds)}{The dashed line shows uncoupled motion. Coupling reorganizes the smooth diagonal into plateaus at rational winding numbers, including one half, one third, and two thirds. The simulation sweeps 3001 biases, discards 4096 steps, and averages the next 16384 increments. The central half-locking step is detected over the displayed interval of grid points. Those numbers are grid estimates, not exact boundaries. Monotonicity of the lift gives a finite-window error bound of one over the averaging length, about six times ten to the minus five in exact arithmetic. The picture supports the locking mechanism, but a finite grid cannot establish the full measure-theoretic structure of the limiting staircase.}
+\end{frame}
+% 8
+\begin{frame}{Where is the fractal in each example?}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}p{.23\linewidth}p{.34\linewidth}p{.34\linewidth}@{}}
+\toprule
+&\textbf{Sierpi\'nski triangle}&\textbf{Devil's staircase}\\\midrule
+Space&State space $(x,y)$&Bias axis $\Omega$\\
+Set of interest&Compact attractor $A$&Residual set $E$ after removing open locking intervals\\
+Dimension&$\log3/\log2\approx1.585$&Bak's estimate: about $0.87$\\\bottomrule
+\end{tabular}
+\vspace{.25cm}
+For the triangle, $3^k$ copies at scale $2^{-k}$ give
+\[N(2^{-k})\asymp3^k\quad\Longrightarrow\quad d_B(A)=\frac{\log3}{\log2}.\]
+\src{Strogatz, Chapter 11; Bak (1986), p. 44. The $0.87$ estimate is from Bak, not verified by this finite scan.}
+\talknote{6:50--7:55 (65 seconds)}{The location of the fractal is the key distinction. For the chaos game it is the attractor in the plane. Three copies at half the scale give dimension log three over log two, approximately 1.585. The sampled orbit is countable, even though its closure is an uncountable set. For the staircase, the fractal set being measured is on the parameter axis: remove the interiors of all locking intervals and examine what remains. Bak reports a dimension near 0.87 for this residual set. That is not the dimension of the staircase graph. Our finite scan resolves only some of the locking intervals, so it does not independently verify Bak's estimate.}
+\end{frame}
+% 9
+\begin{frame}{One framework: evolve a set, then observe it}
+For an allowed-step relation $R$, define
+\[\mathcal T_R(B)=\{y:\text{some }x\in B\text{ satisfies }xRy\},
+\qquad A_n=\pi\bigl(\mathcal T_R^n(B_0)\bigr).\]
+\begin{columns}[T]
+\column{.48\textwidth}
+\begin{block}{Chaos game}
+Allowed moves: $x\mapsto f_i(x)$.\par
+Set update: $\bigcup_i f_i(B)$.\par
+Observe the reachable states.\par
+Limit: the triangle attractor.
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Circle-map sweep}
+Evolve one orbit for each $\Omega$.\par
+Record step count $n$ and advance $u$.\par
+Observe $(\Omega,u/n)$.\par
+Limit: the winding-number graph.
+\end{block}
+\end{columns}
+\src{Project Section 3.1. The staircase is a limit of observed graphs, not an attractor of the original circle map.}
+\talknote{7:55--9:00 (65 seconds)}{The project packages both examples into a common language. A relation says which transitions are allowed, and its action on a set collects every possible next state. Repeating that set update and then applying an observation map gives the visible object. For the triangle, the allowed transitions are the three contractions and the observation simply reads out position. For the circle map, keep one orbit at each bias and augment the state with the elapsed iteration count and accumulated displacement. The observation returns bias and mean advance. The resulting graphs approach the staircase. This unifies the computational procedure while preserving the distinction between an attractor and a graph of long-time observations.}
+\end{frame}
+% 10
+\begin{frame}{Simple rules produce structure across scales}
+\begin{enumerate}
+\item \textbf{Random iteration can reveal a precise attractor.}\par
+The chaos game samples the Sierpi\'nski triangle almost surely.
+\item \textbf{Deterministic dynamics can organize parameter space.}\par
+Persistent periodic orbits generate rational locking plateaus.
+\item \textbf{Dimension describes the limiting geometry.}\par
+Finite plots reveal structure at a chosen resolution.
+\end{enumerate}
+\vspace{.35cm}
+\begin{block}{The distinction to remember}
+A fractal shape does not, by itself, establish chaotic dynamics.
+\end{block}
+\src{Questions? \quad Main talk: 10 minutes. References and technical details follow as backup slides.}
+\talknote{9:00--10:00 (60 seconds)}{There are three takeaways. First, a single random orbit can reveal a mathematically precise attractor when attraction and adequate exploration hold. Second, deterministic dynamics can organize parameter space into robust rational locking regions. Third, fractal dimension measures limiting geometry, while every numerical picture has a finite resolution. Randomness, fractality, and dynamical chaos are different concepts: none should be inferred solely from a complicated-looking plot. Our common perspective is to evolve simple rules, observe the resulting sets, and identify both the structure that survives at finer scales and the limits of what the computation establishes. Thank you.}
+\end{frame}
+\appendix
+\begin{frame}[noframenumbering]{Backup: precise chaos-game assumptions}
+\small
+Let $f_1,\ldots,f_m:X\to X$ be continuous on a proper metric space. Write $\mathcal F(B)=\bigcup_i f_i(B)$. Assume:
+\begin{itemize}
+\item $A$ is nonempty and compact, with $\mathcal F(A)=A$.
+\item An open neighborhood $U$ of $A$ satisfies $d_H(\mathcal F^n(B),A)\to0$ for every nonempty compact $B\subset U$.
+\item $x_0\in U$ and, almost surely, $\mathbb P(I_n=i\mid I_1,\ldots,I_{n-1})\ge p>0$ for every $n,i$.
+\end{itemize}
+Then $d_H(T_N,A)\to0$ almost surely, with $T_N=\overline{\{x_n:n\ge N\}}$.
+\[d_H(B,C)=\max\left\{\sup_{b\in B}\inf_{c\in C}d(b,c),\ \sup_{c\in C}\inf_{b\in B}d(c,b)\right\}.\]
+\textbf{Triangle only:} $d_H(\mathcal F^k(B),A)\le2^{-k}d_H(B,A)$. This controls the full set update, not a finite random prefix.
+\src{Barnsley--Vince (2011), Theorem 1; project Section 1.1.}
+\end{frame}
+\begin{frame}[noframenumbering]{Backup: why the winding estimate has error at most $1/n$}
+\small
+At $K=1$, $F'(x)=1+\cos(2\pi x)\ge0$ and $F(x+1)=F(x)+1$.
+Define $D_n(x)=F^n(x)-x$, $a_n=\min D_n$, and $b_n=\max D_n$ over one period.
+\begin{itemize}
+\item Monotonicity and translation symmetry give $b_n-a_n\le1$.
+\item $D_{n+m}(x)=D_n(x)+D_m(F^n(x))$ makes $a_n$ superadditive and $b_n$ subadditive.
+\item Their normalized limits coincide at $W$, with $a_n\le nW\le b_n$.
+\end{itemize}
+\[\left|\frac{F^n(x)-x}{n}-W\right|\le\frac1n.\]
+The estimate holds for every initial phase, including the phase after a discarded transient. It does not include floating-point error or bias-grid error.
+\src{Project Section 2.1.}
+\end{frame}
+\begin{frame}[noframenumbering]{Backup: the staircase dimension statistic}
+\small
+Let $E\subset[0,1]$ be the residual set, including the endpoints. In the complete staircase it has measure zero. Let complementary gaps have lengths $\ell_j$.
+\[V(r)=\sum_j\min(\ell_j,r),\qquad
+\frac{V(r)}r=L(r)+\frac{1-S(r)}r,\]
+where $L(r)$ counts gaps wider than $r$, and $S(r)$ sums their lengths.
+\begin{itemize}
+\item $V(r)$ is the length of the $r/2$-neighborhood of $E$ inside $[0,1]$.
+\item $V(r)/r$ is comparable to a mesh box count.
+\item Bak fits $(1-S(r))/r$; it is not literally the mesh count.
+\end{itemize}
+\textbf{Sign check:} slope of $\log N$ versus $\log(1/r)$ is $+d$; versus $\log r$ it is $-d$. The supplied MATLAB script uses $\log(1/r)$.
+\src{Bak (1986), p. 44; project Section 3.2 and MATLAB appendix. Grid and tolerance choices affect fitted slopes.}
+\end{frame}
+\begin{frame}[noframenumbering]{References and source material}
+\footnotesize
+\begin{thebibliography}{9}
+\bibitem{project} H. Markham, R. Tompkins, R. Ziku. \emph{Chaos and Fractals: Patterns from Simple Rules}. Class Project, Part 2, November 13, 2026.
+\bibitem{strogatz} S. H. Strogatz. \emph{Nonlinear Dynamics and Chaos}, 2nd ed., Chapter 11.
+\bibitem{bv} M. F. Barnsley and A. Vince. ``The chaos game on a general iterated function system.'' \emph{Ergodic Theory and Dynamical Systems} 31(4), 1073--1079 (2011). DOI: 10.1017/S0143385710000428.
+\bibitem{bak} P. Bak. ``The Devil's staircase.'' \emph{Physics Today} 39(12), 38--45 (1986).
+\bibitem{barnsley} M. F. Barnsley. \emph{Fractals Everywhere}, 2nd ed. (1993), Chapter III, Section 8.
+\end{thebibliography}
+\vfill\tiny Template styling adapted from \url{https://github.com/lf-araujo/vcu-rmarkdown-beamer-template}. Community VCU/VIPBG template; not verified as an official university-wide standard. Background images replaced by editable LaTeX styling.
+\end{frame}
+\end{document}
