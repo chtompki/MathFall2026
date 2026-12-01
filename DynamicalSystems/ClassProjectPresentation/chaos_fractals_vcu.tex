@@ -204,7 +204,7 @@
         \talknote{7:20--8:20 (60 seconds)}{Read the horizontal axis as bias and the vertical axis as average turns per step. The dashed diagonal is the uncoupled case. The coupled system has flat steps: changing the bias within one step leaves the average rhythm unchanged. The broad middle step is $W=1/2$, and smaller steps include one third and two thirds. The project evaluates 3001 bias values, discards 4096 initial steps, and averages the next 16384 increments. The displayed central interval consists of detected grid points, not exact plateau boundaries. The finite-window error is bounded by one over the averaging length in exact arithmetic, about $6.11\times10^{-5}$. This does not include floating-point or grid error. The graph reveals a hierarchy of locking intervals, but a finite scan cannot establish every property of the limiting staircase.}
     \end{frame}
 %8
-    \begin{frame}[noframenumbering]{Backup: the staircase dimension statistic}
+    \begin{frame}[noframenumbering]{The staircase dimension statistic}
         \small
         Let $E\subset[0,1]$ be the residual set, including the endpoints. In the complete staircase it has measure zero. Let complementary gaps have lengths $\ell_j$.
         \[V(r)=\sum_j\min(\ell_j,r),\qquad
@@ -217,8 +217,7 @@
         \end{itemize}
         \textbf{Sign check:} slope of $\log N$ versus $\log(1/r)$ is $+d$; versus $\log r$ it is $-d$. The supplied MATLAB script uses $\log(1/r)$.
         \src{Bak (1986), p. 44; project Section 3.2 and MATLAB appendix. Grid and tolerance choices affect fitted slopes.}
-
-        \talknote{Optional technical slide: about 60 seconds; skip for a 10-minute talk}{This slide is marked backup even though it now sits between the staircase plot and the comparison slide. Skip directly to the comparison unless the audience wants the dimension calculation. Remove the open locking intervals from the bias axis and call the remaining closed set $E$. A gap of length $\ell_j$ contributes $\min(\ell_j,r)$ to the length of the $r/2$-neighborhood of $E$. Summing gives $V(r)$. Separate gaps wider than $r$ from shorter gaps: each wide gap contributes $r$, while the smaller gaps contribute their whole lengths. In the complete staircase, $E$ has measure zero, giving the displayed identity. Dividing neighborhood length by scale is comparable to counting occupied boxes. Bak's fitted statistic uses only the second term; it is not literally that box count. For a power law $N(r)\propto r^{-d}$, a plot against $\log(1/r)$ has slope $+d$, while a plot against $\log r$ has slope $-d$. A grid-based fit is resolution-dependent.}
+        \talknote{Optional technical slide: about 60 seconds; skip for a 10-minute talk}{This slide now sits between the staircase plot and the comparison slide. Skip directly to the comparison unless the audience wants the dimension calculation. Remove the open locking intervals from the bias axis and call the remaining closed set $E$. A gap of length $\ell_j$ contributes $\min(\ell_j,r)$ to the length of the $r/2$-neighborhood of $E$. Summing gives $V(r)$. Separate gaps wider than $r$ from shorter gaps: each wide gap contributes $r$, while the smaller gaps contribute their whole lengths. In the complete staircase, $E$ has measure zero, giving the displayed identity. Dividing neighborhood length by scale is comparable to counting occupied boxes. Bak's fitted statistic uses only the second term; it is not literally that box count. For a power law $N(r)\propto r^{-d}$, a plot against $\log(1/r)$ has slope $+d$, while a plot against $\log r$ has slope $-d$. A grid-based fit is resolution-dependent.}
     \end{frame}
 % 8
     \begin{frame}{Comparing the chaos game and the Devil's staircase}
