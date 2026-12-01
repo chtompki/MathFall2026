@@ -1,81 +1,99 @@
 \documentclass[11pt]{article}
 
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.85in]{geometry}
 
 \usepackage[T1]{fontenc}
 
-\usepackage{lmodern,hyperref}
+\usepackage{lmodern,amsmath,amssymb,hyperref}
 
-\title{Chaos and Fractals: Speaker Notes}
+\setlength{\parskip}{.5em}
 
-\author{Hartwell Markham, Rob Tompkins, Rekik Ziku}
+\setlength{\parindent}{0pt}
 
-\date{Ten-minute presentation}
+\title{Chaos and Fractals: Current Presentation Notes}
+
+\author{Hartwell Markham and Rob Tompkins}
+
+\date{December 1, 2026}
 
 \begin{document}
 
-\maketitle
+    \maketitle
 
-Main talk: ten slides, exactly ten minutes of planned speaking time. Backup slides are for questions. Rehearse with the figures visible; timings allow for pointing and pauses.
+    These notes follow the current on-disk slide order. Planned main talk: 10 minutes. The inserted staircase-statistic slide is optional and adds about one minute. Page numbers below identify PDF pages; footer numbers differ because three frames use \texttt{noframenumbering}.
 
-\section*{Slide 1: Opening}
+    \textbf{Navigation:} PDF page 3 is the general theorem, page 4 the algorithm, page 5 orbit convergence, page 9 the optional statistic, and page 10 the dimension comparison.
 
-\textbf{0:00--0:20 (20 seconds)}
+    \section*{PDF page 1: Opening}
 
-Our question is how repeated simple rules produce geometry across scales. We compare two examples: a randomly generated triangle and frequency locking in a circle map. The first produces a fractal in state space; the second reveals fractal organization in parameter space.
+    \textbf{Footer 1 --- 0:00--0:20 (20 seconds)}
 
-\section*{Slide 2: How large is a fractal?}
+    Our question is how simple repeated rules produce intricate geometry. We will compare two examples: the chaos game, which draws a fractal set of positions, and the Devil's staircase, which shows how a rotating system locks into repeating rhythms as a parameter changes.
 
-\textbf{0:20--1:05 (45 seconds)}
+    \section*{PDF page 2: How large is a fractal?}
 
-Start by distinguishing three meanings of size. The Cantor set contains uncountably many points, yet its length is zero. At stage k there are two to the k intervals, each of length three to the minus k. Counting boxes gives log two over log three. Dimension measures how detail scales, rather than simply counting points or measuring length. These distinctions will help us interpret both numerical experiments.
+    \textbf{Footer 2 --- 0:20--1:05 (45 seconds)}
 
-\section*{Slide 3: The chaos game: choose a vertex and move halfway}
+    There are different ways to describe the size of a set. Begin with a line segment and repeatedly remove the middle third of every remaining interval. The limiting Cantor set is uncountable, but its total length is zero. Dimension captures another kind of size: how the number of occupied boxes grows as the boxes become smaller. At level $k$, there are $2^k$ pieces at scale $3^{-k}$. Substituting those growth rates into the box-dimension formula gives $\log 2/\log 3$, about $0.631$. The point is that counting points, measuring length, and measuring dimension answer different questions.
 
-\textbf{1:05--2:10 (65 seconds)}
+    \section*{PDF page 3: Chaos Game: Barnsley--Harding's attractor theorem}
 
-Take an equilateral triangle and begin at one vertex. Choose one of its three vertices uniformly, move halfway toward it, and repeat. The left plot has only 256 points; the right uses the first 4096 points from the same run. The empty central triangles persist, while smaller corner copies become visible. Each map shrinks distances by one half. Applying all three maps to a filled triangle keeps three half-sized corner triangles. Repeating that set operation leaves the Sierpinski triangle. Randomness selects which allowed move to make, but the maps determine the geometry.
+    \textbf{Footer 2 --- 1:05--2:35 (90 seconds)}
 
-\section*{Slide 4: Why does a random orbit recover the attractor?}
+    Here is the general set-based statement behind the triangle example. An iterated function system, or IFS, is a finite collection of continuous maps acting on the same space. Compact means every open cover has a finite subcover. Hausdorff means distinct points can be separated by disjoint open neighborhoods; familiar Euclidean spaces have this property. An infinite address specifies a nested sequence of images. Point-fibred means that each such nested sequence singles out exactly one point. Different addresses can still represent the same point. The coding map sends an address to its point. The theorem says there is a unique attractor $A$: applying all the maps and taking their union reproduces $A$, while repeated set updates from any nonempty compact starting set approach $A$. The neighborhood description below is the meaning of set convergence here. We do not need a distance on this general space. This theorem is about evolving sets and coding points. It does not say that a randomly moving point converges to one location; the random algorithm is a separate step.
 
-\textbf{2:10--3:35 (85 seconds)}
+    \section*{PDF page 4: The chaos game: one random move at a time}
 
-The theorem makes the picture precise. A proper metric space is one in which closed bounded sets are compact, as in Euclidean space. The Hausdorff distance compares entire sets in both directions. The theorem assumes a compact attractor, a starting point in its basin, and a uniform positive lower bound on each map's conditional probability. The proof has two parts. Attraction keeps late points near the attractor. To show coverage, fix a small target neighborhood. Continuity and compactness give a finite bound L on the number of moves needed to reach it from the region containing late iterates. The chance of following a suitable word is at least p to the L. Repeatedly missing the target therefore has probability tending to zero. A countable family of targets yields dense tails. Independence is not required. For our triangle, the starting point is already on A, so every infinite tail is dense in A almost surely. This is not an error bound for a finite random picture.
+    \textbf{Footer 3 --- 2:35--3:40 (65 seconds)}
 
-\section*{Slide 5: A second rule: the sine circle map}
+    Now turn the set description into a drawing algorithm. Label the triangle's corners $v_1,v_2,v_3$ and start at the first corner. Choose a corner independently with probability one third. Move halfway toward it, plot that one new point, and repeat from there. The equation averages the current position with the chosen corner. Each step produces one point, not three. Applying all three maps to a set is a different operation. Point to the left plot: it contains 256 points. The right plot contains the first 4096 points from the same run. More points reveal smaller copies, while the triangular holes remain empty. Each map contracts distances by one half. Because we start at a vertex, already on the attractor, every plotted point stays on it. The orbit keeps exploring the shape rather than settling at a single point.
 
-\textbf{3:35--4:40 (65 seconds)}
+    \section*{PDF page 5: Why does a random orbit recover the attractor?}
 
-Now replace random map selection with a deterministic circle map. The bias Omega gives the advance without coupling, and K controls a periodic modulation. A circle coordinate is taken modulo one, but reducing everything modulo one would erase the full turns. The lift keeps those turns on the real line. The winding number is total lifted displacement divided by elapsed iterations in the limit. With no coupling it equals Omega. At K equals one, the lift is increasing and commutes with translation by one. These properties guarantee a winding number independent of the initial phase; the detailed argument is in the backup slides.
+    \textbf{Footer 4 --- 3:40--5:05 (85 seconds)}
 
-\section*{Slide 6: Frequency locking creates a plateau}
+    Barnsley and Vince give the probabilistic guarantee. Here we are in a proper metric space: closed bounded sets are compact. Start in the basin of an attractor and require every map to retain some positive minimum chance of being selected, regardless of past choices. The overline means closure: the orbit tail together with all its limit points. Hausdorff distance compares two sets in both directions. This differs from the earlier Hausdorff separation property of a space. The formula says the closures of late orbit tails approach the attractor as sets. The proof has two ideas. Attraction puts all sufficiently late points near the attractor. Exploration ensures that a suitable finite sequence of maps can reach any chosen small target neighborhood. If at most $L$ moves suffice, its chance is at least $p^L$. Missing repeatedly has probability bounded by $(1-p^L)^k$, which tends to zero. Compactness supplies the finite bounds needed for this argument. For our triangle, each infinite tail is dense in $A$ almost surely, so its closure is $A$. No finite plot contains all of this uncountable set.
 
-\textbf{4:40--5:50 (70 seconds)}
+    \section*{PDF page 6: A second rule: the sine circle map}
 
-The staircase comes from frequency locking. If an orbit makes p full turns in q iterations and repeats on the circle, its average advance is p over q. At Omega one half, zero maps to one half, then to one. On the circle this is a period-two orbit. Its multiplier is the product of the derivatives along the cycle, which here is zero, so it is strongly attracting. The equation defining this cycle has a nonzero derivative with respect to phase because lambda is not one. The implicit function theorem therefore lets the cycle continue as Omega changes slightly. The orbit's points move, but its winding number stays one half. That persistence creates the width of the central plateau.
+    \textbf{Footer 5 --- 5:05--6:10 (65 seconds)}
 
-\section*{Slide 7: The numerical Devil's staircase}
+    The second example uses a deterministic update. Think of a rotating pointer receiving a periodic push. The bias $\Omega$ gives its natural advance per step, while $K$ controls the size of the periodic correction. We use $K=1$. One unit of $x$ is one full revolution. Reducing $x$ modulo one gives the pointer's position on the circle, but loses the number of complete turns. The lift keeps the coordinate unwrapped on the real line. The winding number $W$ is total displacement divided by the number of steps in the long run. Here $F_\Omega^n$ means applying the map $n$ times, not taking an ordinary power. Without coupling, every step advances by $\Omega$, so $W=\Omega$. With coupling, the average can lock into a rhythm.
 
-\textbf{5:50--6:50 (60 seconds)}
+    \section*{PDF page 7: Frequency locking creates a plateau}
 
-The dashed line shows uncoupled motion. Coupling reorganizes the smooth diagonal into plateaus at rational winding numbers, including one half, one third, and two thirds. The simulation sweeps 3001 biases, discards 4096 steps, and averages the next 16384 increments. The central half-locking step is detected over the displayed interval of grid points. Those numbers are grid estimates, not exact boundaries. Monotonicity of the lift gives a finite-window error bound of one over the averaging length, about six times ten to the minus five in exact arithmetic. The picture supports the locking mechanism, but a finite grid cannot establish the full measure-theoretic structure of the limiting staircase.
+    \textbf{Footer 6 --- 6:10--7:20 (70 seconds)}
 
-\section*{Slide 8: Where is the fractal in each example?}
+    A repeating orbit making $p$ turns in $q$ steps has winding number $p/q$. At $\Omega=1/2$, zero maps to one half and then to one. On the circle, one is the same position as zero, so this is a period-two orbit making one full turn. Its winding number is one half. The multiplier $\lambda$ measures how a small displacement changes after one complete cycle. By the chain rule, it is the product of derivatives along that cycle. Here the product is zero, so the cycle is attracting. The condition $\lambda\ne1$ also allows the periodic-orbit equation to continue under small changes of $\Omega$, by the implicit function theorem. The orbit's positions change, but it still makes one turn every two steps. That persistence explains a plateau of positive width.
 
-\textbf{6:50--7:55 (65 seconds)}
+    \section*{PDF page 8: The numerical Devil's staircase}
 
-The location of the fractal is the key distinction. For the chaos game it is the attractor in the plane. Three copies at half the scale give dimension log three over log two, approximately 1.585. The sampled orbit is countable, even though its closure is an uncountable set. For the staircase, the fractal set being measured is on the parameter axis: remove the interiors of all locking intervals and examine what remains. Bak reports a dimension near 0.87 for this residual set. That is not the dimension of the staircase graph. Our finite scan resolves only some of the locking intervals, so it does not independently verify Bak's estimate.
+    \textbf{Footer 7 --- 7:20--8:20 (60 seconds)}
 
-\section*{Slide 9: One framework: evolve a set, then observe it}
+    Read the horizontal axis as bias and the vertical axis as average turns per step. The dashed diagonal is the uncoupled case. The coupled system has flat steps: changing the bias within one step leaves the average rhythm unchanged. The broad middle step is $W=1/2$, and smaller steps include one third and two thirds. The project evaluates 3001 bias values, discards 4096 initial steps, and averages the next 16384 increments. The displayed central interval consists of detected grid points, not exact plateau boundaries. The finite-window error is bounded by one over the averaging length in exact arithmetic, about $6.11\times10^{-5}$. This does not include floating-point or grid error. The graph reveals a hierarchy of locking intervals, but a finite scan cannot establish every property of the limiting staircase.
 
-\textbf{7:55--9:00 (65 seconds)}
+    \section*{PDF page 9: Backup: the staircase dimension statistic}
 
-The project packages both examples into a common language. A relation says which transitions are allowed, and its action on a set collects every possible next state. Repeating that set update and then applying an observation map gives the visible object. For the triangle, the allowed transitions are the three contractions and the observation simply reads out position. For the circle map, keep one orbit at each bias and augment the state with the elapsed iteration count and accumulated displacement. The observation returns bias and mean advance. The resulting graphs approach the staircase. This unifies the computational procedure while preserving the distinction between an attractor and a graph of long-time observations.
+    \textbf{Footer 7 --- Optional technical slide: about 60 seconds; skip for a 10-minute talk}
 
-\section*{Slide 10: Simple rules produce structure across scales}
+    This slide is marked backup even though it now sits between the staircase plot and the comparison slide. Skip directly to the comparison unless the audience wants the dimension calculation. Remove the open locking intervals from the bias axis and call the remaining closed set $E$. A gap of length $\ell_j$ contributes $\min(\ell_j,r)$ to the length of the $r/2$-neighborhood of $E$. Summing gives $V(r)$. Separate gaps wider than $r$ from shorter gaps: each wide gap contributes $r$, while the smaller gaps contribute their whole lengths. In the complete staircase, $E$ has measure zero, giving the displayed identity. Dividing neighborhood length by scale is comparable to counting occupied boxes. Bak's fitted statistic uses only the second term; it is not literally that box count. For a power law $N(r)\propto r^{-d}$, a plot against $\log(1/r)$ has slope $+d$, while a plot against $\log r$ has slope $-d$. A grid-based fit is resolution-dependent.
 
-\textbf{9:00--10:00 (60 seconds)}
+    \section*{PDF page 10: Where is the fractal in each example?}
 
-There are three takeaways. First, a single random orbit can reveal a mathematically precise attractor when attraction and adequate exploration hold. Second, deterministic dynamics can organize parameter space into robust rational locking regions. Third, fractal dimension measures limiting geometry, while every numerical picture has a finite resolution. Randomness, fractality, and dynamical chaos are different concepts: none should be inferred solely from a complicated-looking plot. Our common perspective is to evolve simple rules, observe the resulting sets, and identify both the structure that survives at finer scales and the limits of what the computation establishes. Thank you.
+    \textbf{Footer 8 --- 8:20--9:25 (65 seconds)}
+
+    The important distinction is where the fractal lives. For the triangle, it is a set of positions in the plane. At scale $2^{-k}$ there are $3^k$ small copies. The symbol $\asymp$ means comparable up to fixed positive multiplicative constants: $c\,3^k\le N(2^{-k})\le C\,3^k$ for sufficiently large $k$. It does not say the ratio tends to one. Taking logarithms and dividing by $k\log2$ makes those fixed constants disappear, giving dimension $\log3/\log2$, about $1.585$. For the staircase, the set being measured lies on the bias axis after the interiors of locking intervals are removed. Bak estimates its dimension near $0.87$. That is not the dimension of the staircase graph, and our finite scan does not independently verify it. A sampled orbit can be countable while its closure is an uncountable attractor.
+
+    \section*{PDF page 11: Simple rules produce structure across scales}
+
+    \textbf{Footer 9 --- 9:25--10:00 (35 seconds)}
+
+    There are three takeaways. Random iteration can reveal a precise attractor. Deterministic dynamics can organize parameter space into persistent locking regions. Dimension describes the limiting geometry, while a finite plot only resolves a finite amount of detail. Randomness, fractality, and dynamical chaos are distinct concepts: a fractal picture alone does not prove chaotic behavior. Thank you.
+
+    \section*{PDF page 12: References and source material}
+
+    \textbf{Footer 9 --- References: no planned speaking time}
+
+    Leave this slide available for questions. The compact Hausdorff and point-fibred formulation is from Barnsley and Harding, Fractal transformations in 2 and 3 dimensions, arXiv:1308.6648v1, Definitions 1--2 and Theorem 1. The random-orbit convergence theorem is Barnsley and Vince (2011), Theorem 1. The existing reference slide does not list Barnsley--Harding separately, but the theorem slide cites it. Strogatz supplies the fractal-dimension background, and Bak supplies the staircase discussion and the reported residual-set dimension.
 
 \end{document}
