@@ -46,40 +46,6 @@
 
 \talknote{0:00--0:20 (20 seconds)}{Good afternoon. I'm Rob Tompkins, and this is our project, \emph{Chaos and Fractals: Patterns from Simple Rules}. Today we'll look at two places where fractal structure shows up in dynamics. We'll build the Sierpi\'nski triangle by following a single point, and later we'll see how the Devil's staircase emerges when we vary a parameter. First, let's ask what it means to measure the size of a fractal.\par\textit{Next.}}
         \end{frame}}
-% 2: 0:20--1:05
-    \begin{frame}{How large is a fractal?}
-        \begin{columns}[T]
-            \column{.52\textwidth}
-            \textbf{The middle-thirds Cantor set}
-            \begin{itemize}
-                \item Uncountably many points.
-                \item Zero total length.
-                \item A dimension strictly between 0 and 1.
-            \end{itemize}
-            \column{.44\textwidth}
-            \begin{tikzpicture}[x=4.6cm,y=.6cm]
-\foreach \level in {0,...,3}{
-    \pgfmathtruncatemacro{\last}{2^\level-1}
-    \foreach \j in {0,...,\last}{
-        \pgfmathsetmacro{\start}{0}
-        \foreach \b in {0,...,3}{
-            \ifnum\b<\level
-            \pgfmathsetmacro{\start}{\start+2*mod(floor(\j/2^\b),2)/3^(\b+1)}
-            \global\let\start\start
-            \fi}
-        \pgfmathsetmacro{\finish}{\start+1/3^\level}
-        \draw[line width=3pt,black] (\start,-\level)--(\finish,-\level);
-    }}
-            \end{tikzpicture}
-        \end{columns}
-        \begin{block}{Box dimension counts detail as scale shrinks}
-            \[d_B=\lim_{\varepsilon\to0}\frac{\log N(\varepsilon)}{\log(1/\varepsilon)},
-            \qquad d_B(C)=\frac{\log2}{\log3}\approx0.631.\]
-        \end{block}
-        \src{Strogatz, Chapter 11. Here $N(\varepsilon)$ counts occupied mesh boxes; the limit is used when it exists.}
-
-        \talknote{0:20--1:05 (45 seconds)}{Here's the middle-thirds Cantor set. Start with a line segment, remove its middle third, and repeat on every segment that remains. In the limit, the set has uncountably many points and zero total length. Box dimension gives us another way to measure it. Each time we make our boxes three times smaller, we need about twice as many to cover the set. That gives us log two divided by log three, about point six three. The dimension measures how quickly new detail appears as we zoom in.\par\textit{Next.}}
-    \end{frame}
     \begin{frame}[noframenumbering]{Chaos Game: Barnsley--Harding's attractor theorem}
         \footnotesize
         Let $X$ be a nonempty \textbf{compact Hausdorff space} and $f_1,\ldots,f_N:X\to X$ continuous maps. Together they form an iterated function system (IFS).
@@ -139,6 +105,40 @@
         \src{Barnsley--Vince (2011), Theorem 1. Proper means closed bounded sets are compact. Full assumptions: backup slide.}
 
         \talknote{3:40--5:05 (85 seconds)}{Why does one random orbit recover the whole triangle? There are three parts. First, attraction brings the late points close to the attractor. Second, a suitable finite sequence of map choices can take us into any neighborhood we want to visit on the attractor. Third, we keep getting chances to make that sequence. If it takes $L$ choices and each choice has conditional probability at least $p$, the chance of missing it in $k$ suitable attempts is at most $(1-p^L)^k$. That goes to zero. The overline means we take the closure of the orbit tail, so we include its limit points. The theorem says that, with probability one, the Hausdorff distance between that closed tail and the attractor goes to zero. In the triangle example, the point keeps moving, and the late points come arbitrarily close to every part of the triangle.\par\textit{Next.}}
+    \end{frame}
+    % 2: 0:20--1:05
+    \begin{frame}{How large is a fractal?}
+        \begin{columns}[T]
+            \column{.52\textwidth}
+            \textbf{The middle-thirds Cantor set}
+            \begin{itemize}
+                \item Uncountably many points.
+                \item Zero total length.
+                \item A dimension strictly between 0 and 1.
+            \end{itemize}
+            \column{.44\textwidth}
+            \begin{tikzpicture}[x=4.6cm,y=.6cm]
+\foreach \level in {0,...,3}{
+    \pgfmathtruncatemacro{\last}{2^\level-1}
+    \foreach \j in {0,...,\last}{
+        \pgfmathsetmacro{\start}{0}
+        \foreach \b in {0,...,3}{
+            \ifnum\b<\level
+            \pgfmathsetmacro{\start}{\start+2*mod(floor(\j/2^\b),2)/3^(\b+1)}
+            \global\let\start\start
+            \fi}
+        \pgfmathsetmacro{\finish}{\start+1/3^\level}
+        \draw[line width=3pt,black] (\start,-\level)--(\finish,-\level);
+    }}
+            \end{tikzpicture}
+        \end{columns}
+        \begin{block}{Box dimension counts detail as scale shrinks}
+            \[d_B=\lim_{\varepsilon\to0}\frac{\log N(\varepsilon)}{\log(1/\varepsilon)},
+            \qquad d_B(C)=\frac{\log2}{\log3}\approx0.631.\]
+        \end{block}
+        \src{Strogatz, Chapter 11. Here $N(\varepsilon)$ counts occupied mesh boxes; the limit is used when it exists.}
+
+        \talknote{0:20--1:05 (45 seconds)}{Here's the middle-thirds Cantor set. Start with a line segment, remove its middle third, and repeat on every segment that remains. In the limit, the set has uncountably many points and zero total length. Box dimension gives us another way to measure it. Each time we make our boxes three times smaller, we need about twice as many to cover the set. That gives us log two divided by log three, about point six three. The dimension measures how quickly new detail appears as we zoom in.\par\textit{Next.}}
     \end{frame}
 % 5
     \begin{frame}{A second rule: the sine circle map}
