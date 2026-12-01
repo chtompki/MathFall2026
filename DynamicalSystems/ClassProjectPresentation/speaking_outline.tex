@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=.8in]{geometry}
+
+\usepackage[T1]{fontenc}
+
+\usepackage{lmodern,amsmath,amssymb,enumitem}
+
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=5pt}
+
+\setlength{\parindent}{0pt}
+
+\title{Chaos and Fractals: Speaking Outline}
+
+\author{Hartwell Markham and Rob Tompkins}
+
+\date{December 1, 2026}
+
+\begin{document}
+
+    \maketitle
+
+    Bullet cues based on the current speaking notes. PDF page numbers identify slides; footer numbers may repeat. Main-talk timing targets total ten minutes; page 9 is optional.
+
+    \section*{PDF page 1: Opening}
+
+    \textbf{0:00--0:20 (20 seconds)}
+
+    \begin{itemize}
+
+        \item Introduce yourself and the project: \emph{Chaos and Fractals: Patterns from Simple Rules}.
+
+        \item Two examples: a moving point draws the Sierpi\'nski triangle; varying a parameter produces the Devil's staircase.
+
+        \item Opening question: how do we measure the size of a fractal?
+
+    \end{itemize}
+
+    \textit{Next.}
+
+    \section*{PDF page 2: How large is a fractal?}
+
+    \textbf{0:20--1:05 (45 seconds)}
+
+    \begin{itemize}
+
+        \item Cantor construction: remove the middle third; repeat on every remaining interval.
+
+        \item Limit: uncountably many points, but zero total length.
+
+        \item At scale $3^{-k}$, there are $2^k$ pieces.
+
+        \item Box dimension: $\log2/\log3\approx0.631$; measures how box counts grow as scale shrinks.
+
+    \end{itemize}
+
+    \textit{Next.}
+
+    \section*{PDF page 3: Chaos Game: Barnsley--Harding's attractor theorem}
+
+    \textbf{1:05--2:35 (90 seconds)}
+
+    \begin{itemize}
+
+        \item IFS: finitely many continuous maps from a space to itself.
+
+        \item Compact: every open cover has a finite subcover.
+
+        \item Hausdorff: distinct points have disjoint open neighborhoods.
+
+        \item Infinite address: a list of map choices; longer prefixes give nested images.
+
+        \item Point-fibred: each address identifies exactly one point; different addresses may identify the same point.
+
+        \item Theorem: a unique attractor $A$ satisfies $A=\bigcup_i f_i(A)$.
+
+        \item Repeated set updates from any nonempty compact starting set approach $A$; every attractor point has an address.
+
+        \item Coding map is continuous. This is a statement about sets and addresses, not a random point settling down.
+
+    \end{itemize}
+
+    \textit{Next.}
+
+    \section*{PDF page 4: The chaos game: one random move at a time}
+
+    \textbf{2:35--3:40 (65 seconds)}
+
+    \begin{itemize}
+
+        \item Start at a corner of an equilateral triangle.
+
+        \item Choose a corner independently, each with probability $1/3$.
+
+        \item Move halfway: $x_{n+1}=\tfrac12(x_n+v_i)$; plot one point and repeat.
+
+        \item Each map contracts distances by $1/2$.
+
+        \item Point to the plots: 256 points versus 4,096 from the same run.
+
+        \item More points reveal smaller copies; holes remain empty.
+
+        \item Starting on the attractor keeps every dot on it.
+
+    \end{itemize}
+
+    \textit{Next.}
+
+    \section*{PDF page 5: Why does a random orbit recover the attractor?}
+
+    \textbf{3:40--5:05 (85 seconds)}
+
+    \begin{itemize}
+
+        \item Attraction: sufficiently late orbit points stay near the attractor.
+
+        \item Exploration: suitable finite map sequences reach neighborhoods throughout the attractor.
+
+        \item Repetition: each suitable block has success probability at least $p^L$; missing $k$ blocks has probability at most $(1-p^L)^k\to0$.
+
+        \item Overline means closure: include the limit points of the orbit tail.
+
+        \item Hausdorff distance compares sets in both directions; distinguish it from a Hausdorff space.
+
+        \item Conclusion: closed late tails approach the attractor almost surely.
+
+        \item Triangle: late points approach every part of the attractor; the moving point need not converge to one location.
+
+    \end{itemize}
+
+    \textit{Next.}
+
+    \section*{PDF page 6: A second rule: the sine circle map}
+
+    \textbf{5:05--6:10 (65 seconds)}
+
+    \begin{itemize}
+
+        \item Picture a rotating pointer receiving a periodic push.
+
+        \item $\Omega$: natural advance per step; $K$: correction strength; use $K=1$.
+
+        \item One unit of $x$ represents one full turn.
+
+        \item Modulo one gives phase; the unwrapped lift keeps the count of full turns.
+
+        \item $W$: long-run displacement per step.
+
+        \item $F_\Omega^n$: apply the map $n$ times.
+
+        \item Uncoupled case $K=0$: $W=\Omega$; coupling allows frequency locking.
+
+    \end{itemize}
+
+    \textit{Next.}
+
+    \section*{PDF page 7: Frequency locking creates a plateau}
+
+    \textbf{6:10--7:20 (70 seconds)}
+
+    \begin{itemize}
+
+        \item $p$ turns in $q$ steps gives $W=p/q$.
+
+        \item At $\Omega=1/2$: $0\to1/2\to1$; period two on the circle and $W=1/2$.
+
+        \item Multiplier $\lambda$: product of derivatives along the cycle; measures change of a small displacement after one cycle.
+
+        \item Here $\lambda=0$: the cycle attracts nearby phases.
+
+        \item $\lambda\ne1$: implicit function theorem permits the cycle to persist as $\Omega$ changes.
+
+        \item Orbit positions change, but the rhythm stays fixed: a plateau of positive width.
+
+    \end{itemize}
+
+    \textit{Next.}
+
+    \section*{PDF page 8: The numerical Devil's staircase}
+
+    \textbf{7:20--8:20 (60 seconds)}
+
+    \begin{itemize}
+
+        \item Axes: bias $\Omega$ horizontally; average turns $W$ vertically.
+
+        \item Dashed diagonal: uncoupled motion. Flat steps: frequency locking.
+
+        \item Central step $W=1/2$; smaller steps include $1/3$ and $2/3$.
+
+        \item Computation: 3,001 biases; discard 4,096 steps; average 16,384 increments.
+
+        \item Central interval is detected on a grid, not exact plateau endpoints.
+
+        \item Finite-window bound $1/16384\approx6.11\times10^{-5}$ in exact arithmetic; excludes floating-point and grid error.
+
+        \item Finite resolution shows some of the hierarchy, not all limiting properties.
+
+    \end{itemize}
+
+    \textit{Next.}
+
+    \section*{PDF page 9: Backup: the staircase dimension statistic}
+
+    \textbf{Optional technical slide: about 60 seconds; skip for a 10-minute talk}
+
+    \begin{itemize}
+
+        \item Optional: skip for the ten-minute talk.
+
+        \item $E$: residual bias set after removing open locking intervals.
+
+        \item A gap of length $\ell_j$ contributes $\min(\ell_j,r)$ to the $r/2$-neighborhood length.
+
+        \item $V(r)=\sum_j\min(\ell_j,r)$; separate gaps wider than $r$ from the smaller gaps.
+
+        \item $V(r)/r=L(r)+(1-S(r))/r$ in the complete staircase, where $E$ has measure zero.
+
+        \item $V(r)/r$ is comparable to a box count; Bak fits only the second term.
+
+        \item Log--log slope: $+d$ against $\log(1/r)$, $-d$ against $\log r$; fits depend on resolution.
+
+    \end{itemize}
+
+    \textit{Next.}
+
+    \section*{PDF page 10: Comparing the chaos game and the Devil's staircase}
+
+    \textbf{8:20--9:25 (65 seconds)}
+
+    \begin{itemize}
+
+        \item Lead with the comparison: where does the fractal appear, and what produces it?
+
+        \item Chaos game: keep the maps fixed; track one point in \textbf{state space}.
+
+        \item Repeated spatial contraction creates smaller copies; random choices explore the attractor.
+
+        \item Devil's staircase: vary the bias; measure long-run rotation in \textbf{parameter space}.
+
+        \item Stable periodic motions persist across bias intervals, producing locking plateaus.
+
+        \item The associated fractal set consists of bias values remaining between the open locking intervals.
+
+        \item Contrast the mechanisms: \textbf{spatial contraction} versus \textbf{frequency locking}.
+
+    \end{itemize}
+
+    \textit{Next.}
+
+    \section*{PDF page 11: Simple rules produce structure across scales}
+
+    \textbf{9:25--10:00 (35 seconds)}
+
+    \begin{itemize}
+
+        \item Random iteration can reveal a precise attractor.
+
+        \item Deterministic dynamics can organize parameter space into locking regions.
+
+        \item Finite pictures resolve only finite detail of limiting geometry.
+
+        \item Randomness, fractal geometry, and dynamical chaos are distinct; a fractal alone does not establish chaos.
+
+        \item Thank the audience.
+
+    \end{itemize}
+
+    \textit{Next.}
+
+    \section*{PDF page 12: References and source material}
+
+    \textbf{References: no planned speaking time}
+
+    \begin{itemize}
+
+        \item Keep references available for questions; no planned narration.
+
+        \item Barnsley--Harding: compact Hausdorff spaces, point-fibred IFS, and the attractor theorem.
+
+        \item Barnsley--Vince: almost-sure convergence of random orbit tails.
+
+        \item Strogatz: fractal dimension. Bak: the staircase and residual-set dimension.
+
+    \end{itemize}
+
+\end{document}
