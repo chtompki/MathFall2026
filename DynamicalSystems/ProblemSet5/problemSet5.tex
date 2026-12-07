@@ -1,0 +1,351 @@
+%! Author = chtompki
+%! Date = 1/14/26
+\documentclass[10pt]{amsart}
+% Default margins are too wide all the way around. I reset them here
+\setlength{\hoffset}{-.75in}
+\setlength{\textwidth}{6.5in}
+\setlength{\voffset}{-.5in}
+\setlength{\textheight}{9.0in}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{decorations.markings}
+\usepackage{listings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+
+
+\newenvironment{solution}
+{\begin{proof}[Solution]}
+{\end{proof}}
+
+\NewDocumentCommand{\vitem}{v}{%
+    \item[\texttt{#1}]%
+}
+
+\newcommand{\slopeelement}[3]{%
+    \pgfmathsetmacro{\slopeDX}{0.14/sqrt(1+(#3)^2)}%
+    \pgfmathsetmacro{\slopeDY}{(#3)*\slopeDX}%
+    \pgfmathsetmacro{\slopeXA}{(#1)-\slopeDX}%
+    \pgfmathsetmacro{\slopeYA}{(#2)-\slopeDY}%
+    \pgfmathsetmacro{\slopeXB}{(#1)+\slopeDX}%
+    \pgfmathsetmacro{\slopeYB}{(#2)+\slopeDY}%
+    \edef\slopecommand{%
+        \noexpand\draw[gray,thin]
+        (axis cs:\slopeXA,\slopeYA)
+        --
+        (axis cs:\slopeXB,\slopeYB);%
+    }%
+    \slopecommand
+}
+
+\title{Dynamical Systems\\Problem Set 5}
+\author{Rob Tompkins}
+\date{\today}
+
+\begin{document}
+    \maketitle
+    \date{\today}
+    \begin{onehalfspace}
+        We begin by noting that all of the files referenced in this document are available at: \\
+        \underline{https://github.com/chtompki/MathFall2026/tree/main/DynamicalSystems/ProblemSet5}
+
+        \noindent\textbf{9.2.6} Study the Rikitake system
+        \[
+            \dot{x}=-\nu x+zy,\qquad
+            \dot{y}=-\nu y+(z-a)x,\qquad
+            \dot{z}=1-xy,
+        \]
+        where $a,\nu>0$.
+        Show that the system is dissipative; express its equilibria using a parameter $k$ satisfying
+        $\nu(k^2-k^{-2})=a$ (with $x^*=\pm k$, $y^*=\pm k^{-1}$ using matching signs, and $z^*=\nu k^2$); then
+        classify the equilibria.
+
+
+
+        \begin{solution}
+            The divergence of the vector field is
+            \[
+                \nabla\cdot F
+                =\frac{\partial\dot{x}}{\partial x}
+                +\frac{\partial\dot{y}}{\partial y}
+                +\frac{\partial\dot{z}}{\partial z}
+                =-2\nu<0.
+            \]
+            By Liouville's formula, a volume element in phase space changes at rate
+            $e^{-2\nu t}$, so the flow is volume-contracting and dissipative.
+
+            At an equilibrium, $xy=1$. The first equation gives $z=\nu x/y=\nu x^2$,
+            and the second gives $z-a=\nu y/x=\nu y^2$. Setting $x=\pm k$ and
+            $y=\pm k^{-1}$ with matching signs yields
+            $z=\nu k^2$ and
+            \[
+                \nu(k^2-k^{-2})=a.
+            \]
+            For $a,\nu>0$, this determines one positive $k^2>1$ and gives two
+            symmetric equilibria.
+
+            At either equilibrium the Jacobian has characteristic polynomial
+            \[
+                \lambda^3+2\nu\lambda^2+(k^2+k^{-2})\lambda
+                +2\nu(k^2+k^{-2})
+                =(\lambda+2\nu)(\lambda^2+k^2+k^{-2}).
+            \]
+            Thus the eigenvalues are $-2\nu$ and
+            $\lambda=\pm i\sqrt{k^2+k^{-2}}$. Each equilibrium is nonhyperbolic:
+            there is one contracting direction and a two-dimensional center subspace.
+            The linearization alone does not settle nonlinear stability in the center
+            subspace.
+        \end{solution}
+
+        \noindent\textbf{9.3.8} Consider the polar-coordinate system $\dot r=r(1-r^2)$, $\dot\theta=1$, and let $D$ be the closed unit
+        disk.
+        Determine whether $D$ is invariant and whether it attracts an open set of initial conditions.
+        Decide whether $D$ is an attractor, explaining your answer and giving its basin if it is.
+        Then make the same attractor and basin assessment for the unit circle.
+
+
+
+        \begin{solution}
+            The radial equation is $\dot r=r(1-r^2)$. It points outward for
+            $0<r<1$ and inward for $r>1$, while $r=0$ and $r=1$ are invariant.
+            Consequently the closed unit disk $D$ is positively invariant, and every
+            trajectory with $r>0$ approaches the unit circle as $t\to\infty$.
+
+            The disk is invariant and attracts an open neighborhood (indeed every
+            initial point has distance to $D$ tending to zero), so it is an attractor
+            under the definition requiring an invariant set that attracts a
+            neighborhood. Its basin is all of $\mathbb R^2$.
+
+            The unit circle is also invariant and attracts every initial condition
+            except the origin. Since the origin remains fixed and does not approach
+            the circle, the circle's basin is $\mathbb R^2\setminus\{(0,0)\}$. It is
+            also an attractor. The two sets differ because every point of the disk is
+            already in $D$, whereas only the circle is invariant as a radius-one set.
+        \end{solution}
+
+        \noindent\textbf{9.3.10} For the Lorenz system with its standard parameters $r=28$, $\sigma=10$, and $b=8/3$, numerically
+        integrate two trajectories from nearby initial conditions and plot both $x(t)$ time series to
+        illustrate the limit on long-term prediction.
+
+
+
+        \begin{solution}
+            The MATLAB script \texttt{problemSet5\_plots.m} integrates the Lorenz
+            system with $\sigma=10$, $r=28$, and $b=8/3$ from $(1,1,1)$ and
+            $(1+10^{-8},1,1)$, using the same solver tolerances and plotting both
+            $x(t)$ traces. The curves initially overlap; the small discrepancy grows
+            until the trajectories make different turns around the attractor. This
+            illustrates sensitive dependence and the finite time horizon for useful
+            trajectory prediction. The script saves the figure as
+            \texttt{figures/lorenz\_nearby\_trajectories.png}.
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.9\textwidth]{figures/lorenz\_nearby\_trajectories.png}
+                \caption{Lorenz time series from two nearby initial conditions.}
+                \label{fig:lorenz-nearby-trajectories}
+            \end{figure}
+        \end{solution}
+
+        \noindent\textbf{9.5.1} Numerically explore the Lorenz system using $r=166.3$, $\sigma=10$, and $b=8/3$.
+        Plot $x(t)$, $y(t)$, and the projection of the orbit onto the $x$--$z$ plane; examine how the behavior depends
+        on the initial condition and integration time.
+
+
+
+        \begin{solution}
+            For $r=166.3$, with $\sigma=10$ and $b=8/3$, the Lorenz system exhibits
+            intermittent chaos: episodes of nearly regular motion are interrupted by
+            irregular bursts. The MATLAB script plots $x(t)$, $y(t)$, and the $x$--$z$
+            projection after integrating long enough to see both the transient and
+            sustained behavior. It saves the figure as
+            \texttt{figures/lorenz\_r166\_3.png}.
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.9\textwidth]{figures/lorenz\_r166\_3.png}
+                \caption{Lorenz time series and phase projection for $r=166.3$.}
+                \label{fig:lorenz-r166}
+            \end{figure}
+        \end{solution}
+
+        \noindent\textbf{9.5.2} Repeat the numerical Lorenz-system exploration for $r=212$, with $\sigma=10$ and $b=8/3$.
+        Plot $x(t)$, $y(t)$, and the $x$--$z$ projection, and investigate the resulting noisy periodic behavior.
+
+
+
+        \begin{solution}
+            For $r=212$, with $\sigma=10$ and $b=8/3$, numerical integration shows a
+            noisy periodic regime: the orbit repeatedly follows a similar pattern,
+            with variation in the timing and shape of successive cycles. The MATLAB
+            script produces the time series and $x$--$z$ projection, saved as
+            \texttt{figures/lorenz\_r212.png}.
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.9\textwidth]{figures/lorenz\_r212.png}
+                \caption{Lorenz time series and phase projection for $r=212$.}
+                \label{fig:lorenz-r212}
+            \end{figure}
+        \end{solution}
+
+        \noindent\textbf{9.5.3} Explore numerically the Lorenz system across $145<r<166$, keeping $\sigma=10$ and $b=8/3$.
+        Plot the time series $x(t)$ and $y(t)$ and the $x$--$z$ projection to investigate the period-doubling
+        behavior.
+
+
+
+        \begin{solution}
+            The MATLAB script sweeps $r$ through $145<r<166$, discards a transient
+            for each parameter value, and plots the remaining sampled $x$ values
+            against $r$. It also plots representative time series and $x$--$z$
+            projections. The diagram shows the changing oscillation pattern and
+            period-doubling windows within this parameter range; the exact appearance
+            depends on sweep resolution, integration time, and initial condition.
+            The sweep plot is saved as \texttt{figures/lorenz\_r\_sweep.png}.
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.9\textwidth]{figures/lorenz\_r\_sweep.png}
+                \caption{Post-transient local maxima across the Lorenz parameter sweep.}
+                \label{fig:lorenz-r-sweep}
+            \end{figure}
+        \end{solution}
+
+        \noindent\textbf{10.1.2} Use a calculator to explore repeated iteration of the map $x_{n+1}=x_n^3$, trying different initial
+        values.
+        Describe the long-term behavior and, where possible, explain it mathematically with a cobweb or another
+        argument.
+
+
+
+        \begin{solution}
+            Write $x_{n+1}=x_n^3$. If $|x_0|<1$, then
+            $|x_{n+1}|=|x_n|^3<|x_n|$, and the only possible limiting fixed point
+            with magnitude below one is zero; hence $x_n\to0$. If $x_0=1$ or $-1$,
+            that value is fixed. If $|x_0|>1$, the magnitude strictly increases and
+            satisfies $|x_{n+1}|=|x_n|^3$, so it diverges to infinity; the sign is
+            preserved. The MATLAB script illustrates these cases in a cobweb plot.
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.85\textwidth]{figures/cubic_iteration_cobweb.png}
+                \caption{Cobweb illustration for iteration of $x_{n+1}=x_n^3$.}
+                \label{fig:cubic-iteration-cobweb}
+            \end{figure}
+        \end{solution}
+
+        \noindent\textbf{10.1.11} For the cubic map $x_{n+1}=3x_n-x_n^3$, find and classify all fixed points.
+        Draw cobwebs starting from $x_0=1.9$ and $x_0=2.1$, and explain the contrasting behavior; in particular,
+        determine whether the first orbit stays bounded and whether the second diverges in magnitude.
+
+
+
+        \begin{solution}
+            Let $f(x)=3x-x^3$. Its fixed points solve
+            $x=f(x)$, so $x(2-x^2)=0$ and
+            \[
+                x^*=0,\qquad x^*=\pm\sqrt{2}.
+            \]
+            Since $f'(x)=3-3x^2$, the multipliers are $3$ at zero and $-3$ at each
+            of $\pm\sqrt2$; all three fixed points are unstable.
+
+            For $x_0=1.9$, $f(1.9)=-1.159$ (approximately), which enters
+            $[-2,2]$. This interval is forward-invariant because $f([-2,2])=[-2,2]$,
+            so the orbit remains bounded. For $x_0=2.1$,
+            $f(2.1)=-2.961$ (approximately). Whenever $|x|>2$,
+            $|f(x)|=|x|(x^2-3)>|x|$, so this orbit's magnitude grows without bound.
+            The MATLAB cobweb figure is saved as
+            \texttt{figures/cubic\_map\_cobwebs.png}.
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.85\textwidth]{figures/cubic\_map\_cobwebs.png}
+                \caption{Cobwebs for $x_{n+1}=3x_n-x_n^3$ from $x_0=1.9$ and $x_0=2.1$.}
+                \label{fig:cubic-map-cobwebs}
+            \end{figure}
+        \end{solution}
+
+        \noindent\textbf{10.3.6} For the cubic map $x_{n+1}=f(x_n)$ with $f(x)=rx-x^3$, find the fixed points, their parameter ranges
+        of existence, and their stability.
+        Find all period-two orbits and determine their stability as a function of $r$.
+        Use these results to sketch a partial bifurcation diagram.
+
+
+
+        \begin{solution}
+            For $f(x)=rx-x^3$, fixed points satisfy
+            $x( r-1-x^2)=0$. Thus $x^*=0$ for every $r$, and
+            $x^*=\pm\sqrt{r-1}$ when $r\ge1$. The multiplier is
+            $f'(x)=r-3x^2$. Therefore zero is stable for $|r|<1$ and unstable for $|r|>1$. At $r=1$
+            it is locally asymptotically stable by the cubic term, while at $r=-1$ it
+            is unstable. The two nonzero fixed points
+            are stable when $|3-2r|<1$, namely $1<r<2$, and unstable for $r>2$.
+
+            For a nontrivial two-cycle $p\mapsto q\mapsto p$, subtracting and adding
+            the two iterate equations yields either $q=-p$ or $pq=1$. In the first
+            case, $p^2=r+1$, giving the cycle
+            $\{ -\sqrt{r+1},\sqrt{r+1}\}$ for $r>-1$. Its multiplier is
+            \[
+                (f'(p)f'(q))=(2r+3)^2,
+            \]
+            so it is unstable for every $r>-1$; at $r=-1$ it collapses to the
+            origin, where the multiplier is neutral.
+
+            In the second case, $p^2+q^2=r$ and $pq=1$. Distinct real points occur
+            for $r>2$, with
+            \[
+                p,q=\frac{\sqrt{r+2}\pm\sqrt{r-2}}{2},
+            \]
+            and their negatives give the other cycle. Their multiplier is
+            $9-2r^2$, so these cycles are stable for $2<r<\sqrt5$ and unstable
+            for $r>\sqrt5$ (nonhyperbolic at the endpoints).
+
+            The fixed-point branches meet or change stability at $r=\pm1$ and $r=2$;
+            the two-cycle branches above give the corresponding partial bifurcation
+            picture. The MATLAB script plots the fixed points and two-cycle points
+            with stable and unstable branches distinguished, saving
+            \texttt{figures/cubic\_map\_bifurcation.png}.
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.85\textwidth]{figures/cubic\_map\_bifurcation.png}
+                \caption{Fixed-point and period-two branches for $x_{n+1}=rx_n-x_n^3$.}
+                \label{fig:cubic-map-bifurcation}
+            \end{figure}
+        \end{solution}
+
+        \noindent\textbf{12.1.2} For the linear map $x_{n+1}=ax_n+by_n$, $y_{n+1}=cx_n+dy_n$, find conditions on $a,b,c,d$ that make
+        the origin globally asymptotically stable: every initial point must converge to $(0,0)$ under
+        iteration.
+
+
+
+        \begin{solution}
+            Let $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, with trace
+            $\tau=a+d$ and determinant $\Delta=ad-bc$. The origin is globally
+            asymptotically stable exactly when every eigenvalue of $A$ lies strictly
+            inside the unit circle, that is, when its spectral radius is less than
+            one.
+
+            For the characteristic polynomial $\lambda^2-\tau\lambda+\Delta$,
+            the second-order Jury criterion gives the equivalent real inequalities
+            \[
+                1-\tau+\Delta>0,\qquad
+                1+\tau+\Delta>0,\qquad
+                1-\Delta>0.
+            \]
+            Substituting the entries, the required conditions are
+            \[
+                1-(a+d)+(ad-bc)>0,\quad
+                1+(a+d)+(ad-bc)>0,\quad
+                1-(ad-bc)>0.
+            \]
+            They are strict because a unit-modulus eigenvalue prevents convergence
+            for all initial states.
+        \end{solution}
+
+    \end{onehalfspace}
+\end{document}
