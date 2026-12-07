@@ -143,7 +143,8 @@
             system with $\sigma=10$, $r=28$, and $b=8/3$ from $(1,1,1)$ and
             $(1+10^{-8},1,1)$, using the same solver tolerances and plotting both
             $x(t)$ traces. The curves initially overlap; the small discrepancy grows
-            until the trajectories make different turns around the attractor. This
+            until the trajectories make different turns around the attractor.
+            Figure~\ref{fig:lorenz-nearby-trajectories} shows their separation. This
             illustrates sensitive dependence and the finite time horizon for useful
             trajectory prediction. The script saves the figure as
             \texttt{figures/lorenz\_nearby\_trajectories.png}.
@@ -166,7 +167,8 @@
             intermittent chaos: episodes of nearly regular motion are interrupted by
             irregular bursts. The MATLAB script plots $x(t)$, $y(t)$, and the $x$--$z$
             projection after integrating long enough to see both the transient and
-            sustained behavior. It saves the figure as
+            sustained behavior. Figure~\ref{fig:lorenz-r166} shows the result. The
+            script saves the figure as
             \texttt{figures/lorenz\_r166\_3.png}.
             \begin{figure}[htbp]
                 \centering
@@ -185,7 +187,8 @@
             For $r=212$, with $\sigma=10$ and $b=8/3$, numerical integration shows a
             noisy periodic regime: the orbit repeatedly follows a similar pattern,
             with variation in the timing and shape of successive cycles. The MATLAB
-            script produces the time series and $x$--$z$ projection, saved as
+            script produces the time series and $x$--$z$ projection.
+            Figure~\ref{fig:lorenz-r212} shows the result, saved as
             \texttt{figures/lorenz\_r212.png}.
             \begin{figure}[htbp]
                 \centering
@@ -208,7 +211,7 @@
             projections. The diagram shows the changing oscillation pattern and
             period-doubling windows within this parameter range; the exact appearance
             depends on sweep resolution, integration time, and initial condition.
-            The sweep plot is saved as \texttt{figures/lorenz\_r\_sweep.png}.
+            Figure~\ref{fig:lorenz-r-sweep} shows the sweep plot, saved as \texttt{figures/lorenz\_r\_sweep.png}.
             \begin{figure}[htbp]
                 \centering
                 \includegraphics[width=0.9\textwidth]{figures/lorenz\_r\_sweep.png}
@@ -230,7 +233,8 @@
             with magnitude below one is zero; hence $x_n\to0$. If $x_0=1$ or $-1$,
             that value is fixed. If $|x_0|>1$, the magnitude strictly increases and
             satisfies $|x_{n+1}|=|x_n|^3$, so it diverges to infinity; the sign is
-            preserved. The MATLAB script illustrates these cases in a cobweb plot.
+            preserved. Figure~\ref{fig:cubic-iteration-cobweb} illustrates these
+            convergence and divergence cases in a cobweb plot.
             \begin{figure}[htbp]
                 \centering
                 \includegraphics[width=0.85\textwidth]{figures/cubic_iteration_cobweb.png}
@@ -259,7 +263,8 @@
             so the orbit remains bounded. For $x_0=2.1$,
             $f(2.1)=-2.961$ (approximately). Whenever $|x|>2$,
             $|f(x)|=|x|(x^2-3)>|x|$, so this orbit's magnitude grows without bound.
-            The MATLAB cobweb figure is saved as
+            Figure~\ref{fig:cubic-map-cobwebs} compares the two cobwebs. The figure
+            is saved as
             \texttt{figures/cubic\_map\_cobwebs.png}.
             \begin{figure}[htbp]
                 \centering
@@ -306,8 +311,8 @@
 
             The fixed-point branches meet or change stability at $r=\pm1$ and $r=2$;
             the two-cycle branches above give the corresponding partial bifurcation
-            picture. The MATLAB script plots the fixed points and two-cycle points
-            with stable and unstable branches distinguished, saving
+            picture. Figure~\ref{fig:cubic-map-bifurcation} plots the fixed points and
+            two-cycle points, distinguishing stable and unstable branches.
             \texttt{figures/cubic\_map\_bifurcation.png}.
             \begin{figure}[htbp]
                 \centering
