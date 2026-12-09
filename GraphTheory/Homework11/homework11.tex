@@ -1,57 +1,195 @@
-%! Author = chtompki
-%! Date = 1/14/26
-% Example LaTeX document for GP111 - note % sign indicates a comment
-\documentclass[12pt]{amsart}
-% Default margins are too wide all the way around. I reset them here
-\setlength{\hoffset}{-.75in}
-\setlength{\textwidth}{6.5in}
-\setlength{\voffset}{-.5in}
-\setlength{\textheight}{9.0in}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{amsthm}
-\usepackage{pgfplots}
-\usepackage{enumerate}
-\usepackage{tikz}
-\usetikzlibrary{shadows,arrows,arrows.meta,shapes,positioning,calc}% Required for the Circle and Triangle arrow tips
-\usepackage{setspace}
-\usepackage{siunitx}
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
 \usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 
-\theoremstyle{conjecture}
-\newtheorem{conjecture}{Conjecture}
-
-\theoremstyle{definition}
-\newtheorem{definition}{Definition}
-
-\theoremstyle{question}
-\newtheorem{question}{Question}
-
-\theoremstyle{theorem}
-\newtheorem{theorem}{Theorem}
-
-\newenvironment{solution}
-{\begin{proof}[Solution]}
-{\end{proof}}
-
-\title{Graph Theory:\\Homework 11\\ Book Section 4.3.}
+\title{Math 556: Graph Theory\\Homework 11}
 \author{Rob Tompkins}
-\date{\today}
-
+\date{December 9, 2026}
 
 \begin{document}
 
     \maketitle
 
-    \noindent\textbf{1.}
+    \section*{Section 4.3: Problems and Solutions}
 
-    \begin{proof}
-    \end{proof}
+    \begin{enumerate}[leftmargin=*]
 
-    \noindent\textbf{2.}
+\item \textbf{Maximum flow and the dual problem.}
 
-    \begin{proof}
-    \end{proof}
+In the network below, find a maximum flow from $s$ to $t$.
+Prove that your answer is optimal by using the dual problem, and explain why this proves optimality.
+Each edge label gives its capacity.
 
+\begin{center}
+    \begin{tikzpicture}[
+        vertex/.style={circle,draw,fill=white,inner sep=1.5pt,minimum size=7mm},
+        >=Stealth,thick, every edge/.style={draw},
+        capacitylabel/.style={fill=white,inner sep=1.2pt,font=\small}
+    ]
+  \node[vertex] (s) at (0,2) {$s$};
+  \node[vertex] (a) at (3,2) {$a$};
+  \node[vertex] (b) at (6,2) {$b$};
+  \node[vertex] (c) at (0,0) {$c$};
+  \node[vertex] (d) at (3,0) {$d$};
+  \node[vertex] (e) at (6,0) {$e$};
+  \node[vertex] (g) at (0,-2) {$g$};
+  \node[vertex] (h) at (3,-2) {$h$};
+  \node[vertex] (t) at (6,-2) {$t$};
+
+  \draw[->] (s) -- node[capacitylabel,above] {$5$} (a);
+  \draw[->] (a) -- node[capacitylabel,above] {$4$} (b);
+  \draw[->] (s) -- node[capacitylabel,left] {$14$} (c);
+  \draw[->] (a) -- node[capacitylabel,right] {$5$} (d);
+  \draw[->] (b) -- node[capacitylabel,right] {$3$} (e);
+  \draw[->] (d) -- node[capacitylabel,above] {$6$} (c);
+  \draw[->] (e) -- node[capacitylabel,above] {$4$} (d);
+  \draw[->] (c) -- node[capacitylabel,left] {$5$} (g);
+  \draw[->] (d) -- node[capacitylabel,right] {$6$} (h);
+  \draw[->] (e) -- node[capacitylabel,right] {$6$} (t);
+  \draw[->] (g) -- node[capacitylabel,above] {$3$} (h);
+  \draw[->] (h) -- node[capacitylabel,above] {$12$} (t);
+  \draw[->] (c) -- node[capacitylabel,above,sloped] {$13$} (a);
+  \draw[->] (a) -- node[capacitylabel,above,sloped] {$4$} (e);
+  \draw[->] (c) -- node[capacitylabel,above,sloped] {$2$} (h);
+  \draw[->] (e) -- node[capacitylabel,above,sloped] {$3$} (h);
+    \end{tikzpicture}
+\end{center}
+
+\textbf{Solution.}
+The diagram below labels each edge with $f(e)/c(e)$, where $f(e)$ is the assigned flow
+and $c(e)$ is its capacity.
+Edges not carrying positive flow are labeled $0/c(e)$.
+
+\begin{center}
+    \begin{tikzpicture}[
+        vertex/.style={circle,draw,fill=white,inner sep=1.5pt,minimum size=7mm},
+        >=Stealth,thick,
+        fc/.style={fill=white,inner sep=1.2pt,font=\scriptsize}
+    ]
+  \node[vertex] (s) at (0,2) {$s$};
+  \node[vertex] (a) at (3,2) {$a$};
+  \node[vertex] (b) at (6,2) {$b$};
+  \node[vertex] (c) at (0,0) {$c$};
+  \node[vertex] (d) at (3,0) {$d$};
+  \node[vertex] (e) at (6,0) {$e$};
+  \node[vertex] (g) at (0,-2) {$g$};
+  \node[vertex] (h) at (3,-2) {$h$};
+  \node[vertex] (t) at (6,-2) {$t$};
+
+  \draw[->] (s) -- node[fc,above] {$5/5$} (a);
+  \draw[->] (a) -- node[fc,above] {$3/4$} (b);
+  \draw[->] (s) -- node[fc,left] {$12/14$} (c);
+  \draw[->] (a) -- node[fc,right] {$5/5$} (d);
+  \draw[->] (b) -- node[fc,right] {$3/3$} (e);
+  \draw[->] (d) -- node[fc,above] {$0/6$} (c);
+  \draw[->] (e) -- node[fc,above] {$1/4$} (d);
+  \draw[->] (c) -- node[fc,left] {$3/5$} (g);
+  \draw[->] (d) -- node[fc,right] {$6/6$} (h);
+  \draw[->] (e) -- node[fc,right] {$6/6$} (t);
+  \draw[->] (g) -- node[fc,above] {$3/3$} (h);
+  \draw[->] (h) -- node[fc,above] {$11/12$} (t);
+  \draw[->] (c) -- node[fc,above,sloped] {$7/13$} (a);
+  \draw[->] (a) -- node[fc,above,sloped] {$4/4$} (e);
+  \draw[->] (c) -- node[fc,above,sloped] {$2/2$} (h);
+  \draw[->] (e) -- node[fc,above,sloped] {$0/3$} (h);
+    \end{tikzpicture}
+\end{center}
+
+Flow conservation holds at every internal vertex:
+\begin{align*}
+    a &: 5+7=3+5+4, & b &: 3=3, \\
+    c &: 12=7+2+3, & d &: 5+1=0+6, \\
+    e &: 4+3=1+6+0, & g &: 3=3, \\
+    h &: 6+2+0+3=11.
+\end{align*}
+The source sends $5+12=17$ units, so this feasible flow has value $17$.
+
+For the dual certificate, take the source side of the cut to be
+\[
+    S=\{s,a,b,c,g\}, \qquad T=V(G)\setminus S=\{d,e,h,t\}.
+\]
+The edges directed from $S$ to $T$ are $a d$, $a e$, $b e$, $c h$, and $g h$.
+Thus the cut has capacity
+\[
+    \operatorname{cap}(S,T)=5+4+3+2+3=17.
+\]
+For every feasible flow $F$ and every source/sink cut $[S,T]$, the flow value is at most
+the cut capacity: flow can leave $S$ only along its forward cut edges, and flow entering
+$S$ can only reduce its net outward flow.
+Therefore no flow can have value greater than $17$.
+Since the displayed feasible flow has value $17$ and the cut has capacity $17$,
+both are optimal.
+This is the max-flow/min-cut duality certificate: a primal feasible flow and a dual
+feasible cut of equal value prove optimality.
+
+\item Let $f$ be a feasible flow in a network with source $s$ and sink $t$.
+You may assume that, for every set $U$ of vertices,
+\[
+    f^+(U)-f^-(U)
+    =\sum_{v\in U}\bigl(f^+(v)-f^-(v)\bigr).
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item Prove that if $[S,T]$ is a source/sink cut, then
+  \[
+      f^+(S)-f^-(S)=\operatorname{val}(f).
+  \]
+  (Hint: Apply the identity above to a well-chosen set $U$.
+  Recall that $\operatorname{val}(f)=f^-(t)-f^+(t)$, the net flow into the sink $t$.
+  If your argument produces a quantity involving only the source $s$, explain why it
+  equals $\operatorname{val}(f)$.)
+
+  \item Use part (a) to explain why
+  \[
+      \operatorname{val}(f)\leq \operatorname{cap}(S,T)
+  \]
+  for every source/sink cut $[S,T]$.
+\end{enumerate}
+
+\textbf{Solution.}
+Here $f^+(U)$ denotes the total flow on arcs leaving $U$, and $f^-(U)$ denotes
+the total flow on arcs entering $U$.
+For a vertex $v$, $f^+(v)$ and $f^-(v)$ are its total outgoing and incoming flows.
+
+\begin{enumerate}[label=(\alph*)]
+  \item Apply the given identity to $U=S$.
+  Every vertex of $S$ other than $s$ is an internal vertex of the network,
+  so flow conservation gives $f^+(v)-f^-(v)=0$ for each such vertex.
+  Since $s\in S$ and $t\notin S$, it follows that
+  \[
+      f^+(S)-f^-(S)=f^+(s)-f^-(s).
+  \]
+  Now apply the same identity to the set of all vertices $V$.
+  The net flow across the boundary of $V$ is zero, so
+  \[
+      0=\sum_{v\in V}\bigl(f^+(v)-f^-(v)\bigr)
+      =\bigl(f^+(s)-f^-(s)\bigr)+\bigl(f^+(t)-f^-(t)\bigr),
+  \]
+  because every other vertex satisfies flow conservation.
+  Consequently,
+  \[
+      f^+(s)-f^-(s)=f^-(t)-f^+(t)=\operatorname{val}(f).
+  \]
+  Combining the equalities proves $f^+(S)-f^-(S)=\operatorname{val}(f)$.
+
+  \item By part (a),
+  \[
+      \operatorname{val}(f)=f^+(S)-f^-(S)\leq f^+(S),
+  \]
+  since $f^-(S)\geq 0$.
+  Feasibility requires that the flow on each arc from $S$ to $T$ is at most its
+  capacity.
+  Summing over these arcs gives $f^+(S)\leq\operatorname{cap}(S,T)$.
+  Therefore
+  \[
+      \operatorname{val}(f)\leq\operatorname{cap}(S,T),
+  \]
+  as required.
+\end{enumerate}
+
+    \end{enumerate}
 
 \end{document}
