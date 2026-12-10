@@ -1,0 +1,386 @@
+\documentclass[12pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,enumitem,booktabs,tikz}
+\newenvironment{solution}{\begin{proof}[Solution]}{\end{proof}}
+\usepackage[hidelinks]{hyperref}
+
+\tikzset{
+    pt/.style={circle,fill=black,draw=black,inner sep=0pt,minimum size=4.6pt},
+    marked/.style={circle,draw=black,fill=white,line width=1pt,inner sep=0pt,minimum size=6pt},
+    edge/.style={draw=black,line width=0.8pt},
+    emphline/.style={draw=black,line width=1.8pt},
+    tag/.style={font=\small,inner sep=2pt},
+    named/.style={circle,draw=black,fill=white,inner sep=1.5pt,minimum size=17pt,font=\small}
+}
+
+\title[MATH 556: Midterm Exam 2]{MATH 556: Graph Theory\\
+Midterm Exam 2 --- Statements and Worked Solutions}
+\date{}
+
+\begin{document}
+    \maketitle
+
+    \section*{1. Theorems}
+
+    \noindent Choose 2 of 3 \(\cdot\) 8 points each \(\cdot\) about 5 min.
+
+    \subsection*{1(a)}
+    State Hall's Theorem.
+    \begin{solution}
+        Let \(G\) be a finite bipartite graph with parts \(X\) and \(Y\).
+        There exists a matching saturating \(X\) if and only if \(|N(S)|\ge |S|\) for every \(S\subseteq X\).
+        Here \(N(S)\subseteq Y\) consists of all vertices adjacent to at least one vertex of \(S\).
+        To saturate \(X\), a matching must assign each vertex of \(S\) a different neighbor, which explains the inequality.
+    \end{solution}
+
+    \subsection*{1(b)}
+    State Menger's Theorem.
+    \begin{solution}
+        In its local vertex form, let \(x,y\) be distinct nonadjacent vertices of a finite graph \(G\).
+        The maximum number of pairwise internally vertex-disjoint \(x,y\)-paths equals the minimum size of a set
+        \(S\subseteq V(G)\setminus\{x,y\}\) whose deletion leaves no \(x,y\)-path.
+        The paths may share \(x\) and \(y\), and a separating set can contain neither endpoint.
+    \end{solution}
+
+    \subsection*{1(c)}
+    State the K\"onig--Egerv\'ary Theorem.
+    \begin{solution}
+        In every finite bipartite graph, the maximum size of a matching equals the minimum size of a vertex cover:
+        \(\alpha'(G)=\beta(G)\).
+        A vertex cover meets every edge.
+        Since the edges of a matching have distinct endpoints, every vertex cover must contain at least one vertex
+        per matched edge.
+        The theorem says this bound is attained in bipartite graphs.
+    \end{solution}
+
+    \section*{2. Definitions}
+
+    \noindent Choose 3 of 4 \(\cdot\) 4 points each \(\cdot\) about 5 min.
+
+    \subsection*{2(a)}
+    Given a matching \(M\) in a graph \(G\), define an \(M\)-augmenting path.
+    \begin{solution}
+        An \(M\)-augmenting path is a path of positive length between two distinct vertices unsaturated by \(M\)
+        whose edges alternate outside and inside \(M\).
+        Both end edges are outside \(M\).
+        Exchanging the two types of edges along the path increases the matching size by one.
+    \end{solution}
+
+    \subsection*{2(b)}
+    Define what it means for a graph to be \(k\)-connected.
+    \begin{solution}
+        A graph is \(k\)-connected if it has at least \(k+1\) vertices and deleting any set of fewer than \(k\)
+        vertices leaves a connected graph.
+    \end{solution}
+
+    \subsection*{2(c)}
+    Given a vertex \(x\) and a set \(U\) of vertices in a graph \(G\), define an \(x,U\)-fan.
+    \begin{solution}
+        For \(x\notin U\), an \(x,U\)-fan is a family of paths from \(x\) to distinct vertices of \(U\)
+        such that any two paths have only \(x\) in common.
+        The paths can be taken to meet \(U\) only at their terminal vertices, by stopping at their first vertex of \(U\).
+        The number of paths is the size of the fan.
+    \end{solution}
+
+    \subsection*{2(d)}
+    Define the chromatic number \(\chi(G)\) of a graph \(G\).
+    \begin{solution}
+        It is the least number of colors in a proper vertex coloring of \(G\), meaning that adjacent vertices
+        receive different colors.
+        Equivalently, it is the minimum number of independent sets into which the vertex set can be partitioned.
+    \end{solution}
+
+    \section*{3. Examples}
+
+    \noindent Choose 2 of 4 \(\cdot\) 6 points each \(\cdot\) about 5 min.
+
+    \subsection*{3(a)}
+    Give an example of a connected graph \(G\) that has no cut-vertex but is not 2-connected.
+    \begin{solution}
+        Take \(K_2\).
+        Deleting either endpoint leaves the connected graph \(K_1\), so neither endpoint is a cut-vertex.
+        A 2-connected graph must have at least three vertices, and \(K_2\) has only two.
+    \end{solution}
+
+    \subsection*{3(b)}
+    Give an example of a graph \(G\) with \(\kappa(G)<\kappa'(G)<\delta(G)\).
+    \begin{solution}
+        Take two vertex-disjoint copies \(A,B\) of \(K_4\).
+        Choose \(u\in A\) and distinct \(b,c\in B\), and add just the two edges \(ub,uc\) between the copies.
+
+        \begin{center}
+            \begin{tikzpicture}
+                \coordinate (u) at (0,0);
+                \coordinate (a1) at (-1.9,0.82);
+                \coordinate (a2) at (-1.9,-0.82);
+                \coordinate (a3) at (-1.25,0);
+                \coordinate (b) at (1.9,0.82);
+                \coordinate (c) at (1.9,-0.82);
+                \coordinate (b1) at (3.8,0);
+                \coordinate (b2) at (2.55,0);
+                \draw[edge] (a1)--(a2)--(u)--cycle (a3)--(a1) (a3)--(a2) (a3)--(u);
+                \draw[edge] (b)--(c)--(b1)--cycle (b2)--(b) (b2)--(c) (b2)--(b1);
+                \draw[emphline] (b)--(u)--(c);
+                \foreach \v in {a1,a2,a3,b1,b2} {\node[pt] at (\v) {};}
+                \foreach \v in {u,b,c} {\node[marked] at (\v) {};}
+                \node[tag,above=4pt] at (u) {\(u\)};
+                \node[tag,above=4pt] at (b) {\(b\)};
+                \node[tag,below=4pt] at (c) {\(c\)};
+            \end{tikzpicture}
+        \end{center}
+        \nopagebreak[4]
+        The two heavy edges form an edge cut.
+        Their common endpoint \(u\) is a vertex cut by itself.
+
+        Deleting \(u\) disconnects \(A-\{u\}\) from \(B\), so the connected graph has \(\kappa(G)=1\).
+        Deleting \(ub,uc\) disconnects the copies.
+        No single edge disconnects the graph.
+        Every edge inside a copy lies on a triangle, and \(ub,uc\) both lie on the triangle \(ubcu\).
+        An edge on a cycle can be bypassed along the rest of the cycle, so \(\kappa'(G)=2\).
+        All vertices began with degree three and some received no new edge, hence \(\delta(G)=3\).
+        This gives the strict inequalities \(1<2<3\).
+    \end{solution}
+
+    \subsection*{3(c)}
+    Give an example of a graph \(G\) that is not a complete graph, has no isolated vertices,
+    and satisfies \(\alpha(G)<\beta'(G)\).
+    \begin{solution}
+        Use \(C_5\) with vertices \(1,2,3,4,5\) in cyclic order.
+        It is noncomplete and every vertex has degree two.
+        For an independent set \(S\), the clockwise successor of each vertex of \(S\) lies outside \(S\).
+        These successors are distinct, so \(2|S|\le5\), and \(\{1,3\}\) attains \(\alpha(C_5)=2\).
+        An edge cover is a set of edges incident to every vertex.
+        Two edges cover at most four vertices, while \(12,34,51\) cover all five.
+        Hence \(\beta'(C_5)=3>2\).
+    \end{solution}
+
+    \subsection*{3(d)}
+    Give an example of a graph \(G\) with \(\chi(G)>\omega(G)\) that is not an odd cycle.
+    \begin{solution}
+        Attach one new leaf to vertex \(1\) of \(C_5\).
+        The leaf has degree one, so the graph is not a cycle.
+        It has an edge and no triangle, so its largest clique has size \(\omega(G)=2\).
+        The odd cycle requires at least three colors.
+        Colors \(1,2,1,2,3\) around the cycle give a proper coloring, and the leaf can take color \(2\).
+        Thus \(\chi(G)=3\).
+
+        \begin{center}
+            \begin{tikzpicture}
+                \foreach \i in {1,...,5} {
+                    \coordinate (l\i) at ({90-72*(\i-1)}:0.92);
+                    \coordinate (r\i) at ([xshift=3.8cm]l\i);
+                }
+                \draw[edge] (l1)--(l2)--(l3)--(l4)--(l5)--cycle;
+                \draw[emphline] (l5)--(l1)--(l2) (l3)--(l4);
+                \foreach \i in {1,...,5} {\node[named] at (l\i) {\(\i\)};}
+                \coordinate (leaf) at ([yshift=0.87cm]r1);
+                \draw[edge] (r1)--(r2)--(r3)--(r4)--(r5)--cycle (r1)--(leaf);
+                \foreach \i/\k in {1/1,2/2,3/1,4/2,5/3} {\node[named] at (r\i) {\(\k\)};}
+                \node[named] at (leaf) {\(2\)};
+            \end{tikzpicture}
+        \end{center}
+        \nopagebreak[4]
+        Left: vertex labels and a three-edge cover of \(C_5\) (heavy edges).
+        Right: color numbers for the five-cycle with a leaf.
+    \end{solution}
+
+    \section*{4. Short(er) proofs}
+
+    \noindent Choose 3 of 5 \(\cdot\) 10 points each \(\cdot\) about 20 min.
+
+    \subsection*{4(a)}
+    Use the K\"onig--Egerv\'ary Theorem to prove that every bipartite graph \(G\)
+    with at least one edge has a matching of size at least \(e(G)/\Delta(G)\).
+    \begin{solution}
+        Let \(C\) be a minimum vertex cover and \(M\) a maximum matching.
+        The theorem gives \(|M|=|C|\).
+        Count the edge ends incident to \(C\).
+        Every edge contributes at least one end because \(C\) covers every edge, and each vertex in \(C\)
+        contributes at most \(\Delta(G)\) ends.
+        Thus
+        \[
+            e(G)\ \le\ \sum_{v\in C}d(v)\ \le\ |C|\Delta(G)=|M|\Delta(G).
+        \]
+        The first count may include both ends of an edge, which is why it gives an inequality.
+        There is at least one edge, so \(\Delta(G)>0\) and division gives \(|M|\ge e(G)/\Delta(G)\).
+    \end{solution}
+
+    \subsection*{4(b)}
+    Let \(G\) be an \(X,Y\)-bigraph with \(|X|=|Y|\).
+    Prove that if \(|N(S)|\ge|S|\) for every \(S\subseteq X\), then
+    \(|N(T)|\ge|T|\) for every \(T\subseteq Y\).
+    \begin{solution}
+        Hall's Theorem gives a matching saturating \(X\).
+        Its \(|X|\) edges have \(|X|\) distinct endpoints in \(Y\).
+        Since \(|X|=|Y|\), this matching saturates \(Y\) too.
+        For any \(T\subseteq Y\), send each vertex of \(T\) to its matched partner in \(X\).
+        This is an injection from \(T\) to \(N(T)\), proving the claimed inequality.
+    \end{solution}
+
+    \subsection*{4(c)}
+    Prove that \(\kappa(G)=\delta(G)\) if \(G\) is simple and \(\delta(G)\ge n(G)-2\).
+    \begin{solution}
+        Write \(n=n(G)\).
+        For \(G=K_n\), both values are \(n-1\) by the standard convention \(\kappa(K_n)=n-1\).
+        Otherwise \(\delta(G)=n-2\), and each vertex has at most one nonneighbor among the other vertices.
+
+        Choose two nonadjacent vertices \(a,b\).
+        Deleting the other \(n-2\) vertices leaves \(a,b\) disconnected, so \(\kappa(G)\le n-2\).
+        For the reverse inequality, after deleting fewer than \(n-2\) vertices, at least three survive.
+        Any two survivors \(x,y\) are adjacent or, if nonadjacent, have used up each other's only possible nonneighbor.
+        Every third surviving vertex \(z\) then supplies the path \(x,z,y\).
+        Thus the remaining graph is connected and \(\kappa(G)=n-2=\delta(G)\).
+    \end{solution}
+
+    \subsection*{4(d)}
+    Prove that if \(G\) is 2-connected and \(G'\) is obtained from \(G\) by adding a new
+    vertex \(y\) with at least two neighbors in \(G\), then \(G'\) is 2-connected.
+    \begin{solution}
+        The new graph is connected and has at least four vertices.
+        If the deleted vertex is \(y\), the remaining graph is \(G\), which is connected.
+        If the deleted vertex is \(v\in V(G)\), then \(G-v\) is connected.
+        At least one of the two distinct neighbors of \(y\) survives, so \(y\) is still attached to \(G-v\).
+        Every single-vertex deletion therefore leaves \(G'\) connected.
+    \end{solution}
+
+    \subsection*{4(e)}
+    Prove or disprove: For every graph \(G\), \(\chi(G)\le n(G)-\alpha(G)+1\).
+    \begin{solution}
+        True for loopless graphs.
+        Take a maximum independent set \(I\), of size \(\alpha(G)\), and give all its vertices one color.
+        Give each of the remaining \(n(G)-\alpha(G)\) vertices its own fresh color.
+        Every edge has differently colored endpoints, so this proper coloring gives the stated upper bound.
+    \end{solution}
+
+    \section*{5. Proofs}
+
+    \noindent Choose 2 of 3 \(\cdot\) 15 points each \(\cdot\) about 30 min.
+
+    \subsection*{5(a)}
+    Prove that a graph \(G\) with at least four vertices is 2-connected if and only if
+    for every pair \(X,Y\) of disjoint vertex subsets with \(|X|,|Y|\ge2\),
+    there exist two completely disjoint paths \(P_1\) and \(P_2\) in \(G\) such that each
+    has an endpoint in \(X\) and an endpoint in \(Y\) and no internal vertex in \(X\) or \(Y\).
+    \begin{solution}
+        The two paths must share no vertex, including their endpoints.
+
+        \emph{Forward implication.} Assume \(G\) is 2-connected and fix disjoint sets \(X,Y\) as in the question.
+        To apply the vertex form of Menger's Theorem to a pair of vertices, add a new vertex \(s\) adjacent to every
+        member of \(X\), and a new vertex \(t\) adjacent to every member of \(Y\).
+        Call the enlarged graph \(H\).
+        We add no edge \(st\).
+
+        The vertices \(s,t\) are connected in \(H\).
+        For any \(v\in V(H)\setminus\{s,t\}=V(G)\), the graph \(G-v\) remains connected.
+        Moreover, \(X-\{v\}\) and \(Y-\{v\}\) are both nonempty, since both sets began with at least two vertices.
+        Choose a surviving vertex from each set and join them in \(G-v\).
+        Extending that path by an edge at each end gives an \(s,t\)-path in \(H-v\).
+        Thus no set of size zero or one separates \(s\) and \(t\).
+        Menger's Theorem gives two internally vertex-disjoint \(s,t\)-paths.
+
+        Remove \(s\) and \(t\) from each path.
+        What remains are two vertex-disjoint paths in \(G\), each starting in \(X\) and ending in \(Y\).
+        A path obtained this way might meet \(X\) or \(Y\) extra times.
+        On each path, stop at its first vertex in \(Y\), then start at the last vertex in \(X\) before that stop.
+        The retained subpath has no internal vertex in \(X\cup Y\).
+        Shortening the two paths preserves their disjointness.
+
+        \emph{Reverse implication.} Assume the stated path condition.
+        We show that \(G-v\) is connected for every vertex \(v\).
+        If some \(G-v\) is disconnected, partition its components into two nonempty unions with vertex sets \(A,B\).
+        Since \(G-v\) has at least three vertices, after interchanging the names we have \(|B|\ge2\).
+        Choose \(a\in A\) and distinct \(b,c\in B\), and set
+        \[
+            X=\{v,a\},\qquad Y=\{b,c\}.
+        \]
+        Two vertex-disjoint \(X,Y\)-paths would have to start at different members of \(X\).
+        The one starting at \(a\) cannot meet \(v\), since \(v\) belongs to the other path.
+        It would join \(A\) to \(B\) in \(G-v\), contradicting the choice of \(A,B\).
+
+        Hence every \(G-v\) is connected.
+        Given any two vertices of \(G\), deleting a third leaves a path joining the original pair.
+        Thus \(G\) is connected, and the order assumption now gives 2-connectivity.
+
+        \begin{center}
+            \begin{tikzpicture}
+                \foreach \name/\i in {a/0,v/1,b/2,c/3} {\coordinate (\name) at ({1.15*\i},0);}
+                \draw[edge] (a)--(v)--(b)--(c);
+                \foreach \name in {a,v,b,c} {\node[named] at (\name) {\(\name\)};}
+            \end{tikzpicture}
+        \end{center}
+        \nopagebreak[4]
+        On this four-vertex path, take \(X=\{a,v\}\) and \(Y=\{b,c\}\).
+        Any route from \(a\) to \(Y\) uses \(v\), so a second path cannot start at \(v\) and be disjoint.
+    \end{solution}
+
+    \subsection*{5(b)}
+    Prove that every component of the symmetric difference of two matchings is a path
+    or an even cycle.
+    \begin{solution}
+        Let \(M_1,M_2\) be the matchings and form the subgraph \(H\) with edge set
+        \[
+            M_1\mathbin{\triangle}M_2=(M_1\setminus M_2)\cup(M_2\setminus M_1).
+        \]
+        Shared edges disappear.
+        At a vertex \(v\), at most one surviving edge belongs to \(M_1\) and at most one belongs to \(M_2\),
+        because each is a matching.
+        Thus \(d_H(v)\le2\).
+        If \(d_H(v)=2\), its two edges come from different matchings.
+
+        A finite connected graph of maximum degree at most two is a path or a cycle.
+        Indeed, a component with a degree-one vertex can be followed from that endpoint until it stops.
+        It cannot branch, or revisit a vertex to form a cycle attached to the path, since either would require degree three.
+        Connectedness then forces this path to exhaust the component.
+        If all vertices of a nontrivial component have degree two, following edges returns to the start and exhausts a cycle.
+        If the symmetric difference is taken as a spanning subgraph, isolated vertices are paths of length zero.
+
+        On a cycle the two matching memberships alternate at every vertex.
+        Returning to the start pairs each \(M_1\)-edge with the following \(M_2\)-edge.
+        The two counts are equal, so the cycle has even length.
+
+        \begin{center}
+            \begin{tikzpicture}
+                \foreach \i in {0,...,4} {\coordinate (p\i) at ({0.72*\i},0);}
+                \draw[emphline] (p0)--(p1) (p2)--(p3);
+                \draw[edge,dashed] (p1)--(p2) (p3)--(p4);
+                \foreach \i in {0,...,4} {\node[pt] at (p\i) {};}
+                \coordinate (a) at (4.05,-0.43);
+                \coordinate (b) at (5.5,-0.43);
+                \coordinate (c) at (5.5,0.43);
+                \coordinate (d) at (4.05,0.43);
+                \draw[emphline] (a)--(b) (c)--(d);
+                \draw[edge,dashed] (b)--(c) (d)--(a);
+                \foreach \v in {a,b,c,d} {\node[pt] at (\v) {};}
+            \end{tikzpicture}
+        \end{center}
+        \nopagebreak[4]
+        Solid edges belong to \(M_1\) and dashed edges to \(M_2\).
+        The path can end at a vertex of degree one.
+        The cycle must alternate all the way around.
+    \end{solution}
+
+    \subsection*{5(c)}
+    Let \(G\) be a graph whose odd cycles are pairwise intersecting, meaning that every two odd
+    cycles in \(G\) have a common vertex.
+    Prove that \(\chi(G)\le5\).
+    (Hint: If \(\chi(G)\ge6\), try splitting the color classes of an optimal coloring into two groups.)
+    \begin{solution}
+        Suppose \(\chi(G)=k\ge6\), and take a proper coloring with exactly \(k\) color classes
+        \(C_1,\ldots,C_k\).
+        Put \(A=C_1\cup C_2\cup C_3\) and \(B=C_4\cup\cdots\cup C_k\).
+
+        The induced graph \(G[A]\) needs three colors.
+        If it could be colored with two, keeping the \(k-3\) colors on \(B\) and using two separate colors on \(A\)
+        would give a proper coloring of all of \(G\) with at most \(k-1\) colors.
+        Likewise \(G[B]\) needs all \(k-3\) colors assigned to it.
+        Any reduction on \(B\) would reduce the total, since we can use disjoint palettes on \(A\) and \(B\).
+
+        We have \(\chi(G[A])=3\) and \(\chi(G[B])=k-3\ge3\).
+        A graph is bipartite exactly when it contains no odd cycle, so each induced subgraph contains an odd cycle.
+        Their vertex sets lie in the disjoint sets \(A,B\), contradicting the hypothesis.
+        Therefore \(\chi(G)\le5\).
+        The bound is attained by \(K_5\): it needs five colors, and two vertex-disjoint odd cycles would need at least
+        six vertices.
+    \end{solution}
+
+\end{document}

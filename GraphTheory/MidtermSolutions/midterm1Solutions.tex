@@ -1,0 +1,386 @@
+\documentclass[12pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,enumitem,booktabs,tikz}
+\newenvironment{solution}{\begin{proof}[Solution]}{\end{proof}}
+\usepackage[hidelinks]{hyperref}
+
+\tikzset{
+    pt/.style={circle,fill=black,draw=black,inner sep=0pt,minimum size=4.6pt},
+    marked/.style={circle,draw=black,fill=white,line width=1pt,inner sep=0pt,minimum size=6pt},
+    edge/.style={draw=black,line width=0.8pt},
+    emphline/.style={draw=black,line width=1.8pt},
+    tag/.style={font=\small,inner sep=2pt},
+    named/.style={circle,draw=black,fill=white,inner sep=1.5pt,minimum size=17pt,font=\small}
+}
+
+\title[MATH 556: Midterm Exam 1]{MATH 556: Graph Theory\\
+Midterm Exam 1 --- Statements and Worked Solutions}
+\date{}
+
+\begin{document}
+    \maketitle
+
+    \section*{1. Theorems}
+
+    \noindent Choose 2 of 3 \(\cdot\) 8 points each \(\cdot\) about 5 min.
+
+    \subsection*{1(a)}
+    State Euler's Theorem.
+    \begin{solution}
+        A finite connected graph has an Eulerian circuit if and only if every vertex has even degree.
+        More generally, for a graph with at least one edge, such a circuit exists exactly when every degree is even
+        and all vertices of positive degree belong to one component.
+        Each arrival in a closed traversal pairs with a departure, which explains the even-degree condition.
+    \end{solution}
+
+    \subsection*{1(b)}
+    State Jordan's Theorem.
+    \begin{solution}
+        The center of a finite tree consists of either one vertex or two adjacent vertices.
+        The center is the set of vertices of minimum eccentricity.
+        On a longest path of length \(D\), the center is its single middle vertex when \(D\) is even
+        and its two middle vertices when \(D\) is odd.
+    \end{solution}
+
+    \subsection*{1(c)}
+    State three different ways to characterize trees.
+    \begin{solution}
+        For a finite undirected simple graph \(T\) on \(n\ge 1\) vertices, each of the following
+        is individually equivalent to saying that \(T\) is a tree.
+        \begin{enumerate}[leftmargin=*]
+  \item Every two distinct vertices are joined by exactly one path.
+  \item \(T\) is connected and has exactly \(n-1\) edges.
+  \item \(T\) is acyclic and has exactly \(n-1\) edges.
+        \end{enumerate}
+        For the first characterization, connectivity gives existence.
+        Two different paths between the same vertices would yield a cycle, contradicting acyclicity.
+    \end{solution}
+
+    \section*{2. Definitions}
+
+    \noindent Choose 3 of 4 \(\cdot\) 4 points each \(\cdot\) about 5 min.
+
+    \subsection*{2(a)}
+    Define Eulerian circuit.
+    \begin{solution}
+        An Eulerian circuit is a closed trail that uses every edge of the graph exactly once.
+        Its first and last vertices coincide, and it may visit a vertex several times.
+    \end{solution}
+
+    \subsection*{2(b)}
+    Define induced subgraph.
+    \begin{solution}
+        Given \(S\subseteq V(G)\), the subgraph \(G[S]\) has vertex set \(S\) and contains
+        \emph{every} edge of \(G\) whose endpoints both belong to \(S\).
+    \end{solution}
+
+    \subsection*{2(c)}
+    Define the eccentricity of a vertex.
+    \begin{solution}
+        The eccentricity of \(v\) is \(\operatorname{ecc}(v)=\max_{u\in V(G)}d_G(v,u)\),
+        where distance is the length of a shortest path.
+        Under the convention that unreachable vertices are at infinite distance, this maximum can be infinite.
+    \end{solution}
+
+    \subsection*{2(d)}
+    Define component.
+    \begin{solution}
+        A component is a maximal connected subgraph of \(G\).
+        The component containing \(v\) is induced by the set of all vertices reachable from \(v\).
+        An isolated vertex forms a component by itself.
+    \end{solution}
+
+    \section*{3. Examples}
+
+    \noindent Choose 2 of 3 \(\cdot\) 6 points each \(\cdot\) about 5 min.
+
+    \subsection*{3(a)}
+    Give an example of an even graph that is not Eulerian.
+    \begin{solution}
+        Take the disjoint union \(C_3\sqcup C_3\) of two triangles.
+        Each of its six vertices has degree \(2\), so the graph is even.
+        A walk stays in the component where it starts, so no circuit traverses the edges of both triangles.
+
+        \begin{center}
+            \begin{tikzpicture}
+                \foreach \s in {0,1} {
+                    \begin{scope}[xshift={2.5*\s cm}]
+                        \coordinate (a) at (0,0.45);
+                        \coordinate (b) at (-0.58,-0.45);
+                        \coordinate (c) at (0.58,-0.45);
+                        \draw[edge] (a)--(b)--(c)--cycle;
+                        \foreach \v in {a,b,c} {\node[pt] at (\v) {};}
+                    \end{scope}
+                }
+            \end{tikzpicture}
+        \end{center}
+        \nopagebreak[4]
+        Each component has its own Eulerian circuit.
+    \end{solution}
+
+    \subsection*{3(b)}
+    Give an example of a finite sequence of integers \(d_1,\ldots,d_n\) such that
+    there is no graph \(G\) with vertex degrees \(d_1,\ldots,d_n\).
+    \begin{solution}
+        Take \((1,1,1)\).
+        Every edge contributes two to the degree sum, so \(\sum_{v\in V(G)}d(v)=2|E(G)|\) must be even.
+        Our proposed sum is \(3\), an immediate contradiction.
+    \end{solution}
+
+    \subsection*{3(c)}
+    For all positive integers \(d\) and \(r\) with \(r\le d\le 2r\), give an example
+    of a graph with radius \(r\) and diameter \(d\).
+    \begin{solution}
+        Set \(t=d-r\), so \(0\le t\le r\).
+        For \(r\ge2\), start with the even cycle \(C_{2r}\).
+        Choose a vertex \(v\) and attach a path of length \(t\) at \(v\), using new vertices for the rest of the path.
+        Write \(w\) for the other endpoint, taking \(w=v\) when \(t=0\).
+        For \(r=1\), use the edge \(K_2\) in place of the cycle and apply the same construction.
+        In either case, call the initial graph the \emph{core}.
+        Every core vertex has eccentricity \(r\) within the core.
+        Fix a core vertex \(u\) at distance \(r\) from \(v\).
+
+        \begin{center}
+            \begin{tikzpicture}
+                \foreach \i in {0,...,5} {\coordinate (c\i) at ({60*\i}:1.04);}
+                \coordinate (p) at (2.1,0);
+                \coordinate (w) at (3.16,0);
+                \draw[edge] (c0)--(c1)--(c2)--(c3)--(c4)--(c5)--cycle;
+                \draw[emphline] (c0)--(p)--(w);
+                \foreach \i in {0,...,5} {\node[pt] at (c\i) {};}
+                \node[pt] at (p) {};
+                \node[marked] at (w) {};
+                \node[tag,left=3pt] at (c3) {\(u\)};
+                \node[tag,below right=2pt] at (c0) {\(v\)};
+                \node[tag,right=3pt] at (w) {\(w\)};
+            \end{tikzpicture}
+        \end{center}
+        \nopagebreak[4]
+        For \(r=3\) and \(d=5\), the tail has length \(2\).
+        A shortest \(u,w\)-path uses three cycle edges and both tail edges.
+
+        \emph{Radius.} Attaching a path at a single vertex preserves all core distances.
+        Every core vertex still has a core vertex at distance \(r\).
+        A tail vertex \(x\) at distance \(s\) from \(v\) is at distance \(s+r\) from \(u\),
+        because every path from \(x\) into the core passes through \(v\).
+        Thus every vertex has eccentricity at least \(r\).
+        The attachment vertex \(v\) reaches the whole core within \(r\) steps and the whole tail within \(t\le r\),
+        so its eccentricity is exactly \(r\).
+        Taking the minimum eccentricity gives radius \(r\).
+
+        \emph{Diameter.} The distance from \(w\) to \(u\) is \(t+r=d\).
+        Two core vertices are at distance at most \(r\), two tail vertices are at distance at most \(t\),
+        and a tail vertex can reach any core vertex in at most \(t+r\) steps via \(v\).
+        Hence the maximum distance is exactly \(d\).
+        This also covers \(t=0\) and \(t=r\).
+    \end{solution}
+
+    \section*{4. Short(er) proofs}
+
+    \noindent Choose 3 of 5 \(\cdot\) 10 points each \(\cdot\) about 20 min.
+
+    \subsection*{4(a)}
+    Suppose \(T\) is a tree.
+    Prove that \(T\) is bipartite and that there must be a leaf of \(T\) in the larger partite set
+    (in both if they have equal size).
+    \begin{solution}
+        Root \(T\) at any vertex and put vertices at even distance from the root in \(A\)
+        and those at odd distance in \(B\).
+        Each edge of a rooted tree joins a vertex to its parent, so its endpoints have opposite parity.
+        This proves bipartiteness.
+
+        Assume \(T\) has at least two vertices and name the parts so that \(|A|\ge|B|\).
+        There are no isolated vertices.
+        If \(A\) had no leaf, each vertex in \(A\) would have degree at least two.
+        Every edge has exactly one endpoint in \(A\), so
+        \[
+            2|A|\ \le\ \sum_{a\in A}d(a)=|E(T)|=|A|+|B|-1\ \le\ 2|A|-1.
+        \]
+        The contradiction gives a leaf in \(A\).
+        If \(|A|=|B|\), interchanging the names proves that \(B\) contains a leaf as well.
+        With the usual definition of a leaf as a degree-one vertex, \(K_1\) is the exception to the printed leaf claim.
+    \end{solution}
+
+    \subsection*{4(b)}
+    Prove that if \(G\) is connected with exactly \(n\) vertices and exactly \(n\) edges,
+    then \(G\) contains exactly one cycle.
+    \begin{solution}
+        Choose a spanning tree \(T\).
+        It has \(n-1\) edges, so a single edge \(e=uv\) of \(G\) lies outside \(T\).
+        The unique \(u,v\)-path in \(T\), together with \(e\), forms a cycle.
+        Every cycle must use \(e\), since \(T\) has none.
+        Removing \(e\) from any such cycle leaves the same unique \(u,v\)-path in \(T\), proving uniqueness.
+        If loops are allowed, a loop used as \(e\) itself gives the unique cycle.
+    \end{solution}
+
+    \subsection*{4(c)}
+    Prove or disprove: Every graph has an even number of vertices of odd degree.
+    \begin{solution}
+        True for finite graphs.
+        Reduce the degree-sum identity \(\sum_v d(v)=2|E(G)|\) modulo two.
+        Each even-degree vertex contributes zero and each odd-degree vertex contributes one.
+        Consequently the number of odd-degree vertices is congruent to zero modulo two.
+    \end{solution}
+
+    \subsection*{4(d)}
+    Prove that if every vertex of a graph \(G\) has degree at least \(2\),
+    then \(G\) contains a cycle.
+    \begin{solution}
+        In a finite nonempty simple graph choose a longest path \(v_0v_1\cdots v_k\).
+        Every neighbor of \(v_0\) is already on this path, since another neighbor could extend it.
+        One neighbor is \(v_1\).
+        Since \(d(v_0)\ge2\), some \(v_i\) with \(i\ge2\) is another.
+        Then \(v_0v_1\cdots v_iv_0\) is a cycle.
+        If loops or parallel edges are permitted, either already supplies a cycle of length one or two, respectively,
+        whenever present.
+    \end{solution}
+
+    \subsection*{4(e)}
+    Prove that the complement of a simple disconnected graph must be connected.
+    \begin{solution}
+        Choose distinct vertices \(u,v\).
+        If they belong to different components of \(G\), then \(uv\in E(\overline G)\).
+        If they belong to the same component, choose \(w\) in a different component.
+        Both \(uw\) and \(wv\) are edges of \(\overline G\), so \(u,w,v\) is a path there.
+        Thus every pair is joined in the complement, in fact by a path of length at most two.
+    \end{solution}
+
+    \section*{5. Proofs}
+
+    \noindent Choose 2 of 3 \(\cdot\) 15 points each \(\cdot\) about 30 min.
+
+    \subsection*{5(a)}
+    Prove that every closed odd walk contains an odd cycle.
+    (Hint: One way to do this is by using induction on length of the walk.)
+    \begin{solution}
+        Write the walk as \(W=v_0v_1\cdots v_m\), where \(v_0=v_m\) and \(m\) is odd.
+        Use strong induction on the positive odd length \(m\).
+        If the vertices \(v_0,\ldots,v_{m-1}\) are distinct, the walk is itself an odd cycle.
+        In a loopless graph such a walk has length at least three.
+        If loops are allowed, the length-one case is a loop.
+
+        Otherwise choose \(0\le i<j<m\) with \(v_i=v_j\).
+        Following \(W\) from \(v_i\) to \(v_j\) gives a closed walk of length \(j-i\).
+        Following the rest of \(W\) cyclically gives a second closed walk of length \(m-(j-i)\).
+        Both lengths are positive and smaller than \(m\).
+        Their sum is odd, so precisely one is odd.
+        By induction that shorter odd walk contains an odd cycle, all of whose edges occur in \(W\).
+    \end{solution}
+
+    \subsection*{5(b)}
+    Prove that every edge in the Petersen graph \(G\) belongs to exactly four 5-cycles,
+    and use this to show that the Petersen graph has exactly twelve 5-cycles.
+    \begin{solution}
+        Label vertices by the two-element subsets of \(\{1,2,3,4,5\}\), writing \(12\) for \(\{1,2\}\).
+        Two vertices are adjacent exactly when their labels are disjoint, as in the drawing.
+        Any permutation of the five symbols preserves disjointness.
+        For any edge, its two disjoint labels can be renamed \(12\) and \(34\).
+        It therefore suffices to count the 5-cycles through \(12\,\text{--}\,34\).
+
+        \begin{center}
+            \begin{tikzpicture}
+                \foreach \i/\a/\b in {0/12/35,1/34/25,2/15/24,3/23/14,4/45/13} {
+                    \coordinate (o\i) at ({90+72*\i}:1.85);
+                    \coordinate (i\i) at ({90+72*\i}:0.90);
+                }
+                \draw[edge] (o0)--(o1)--(o2)--(o3)--(o4)--cycle;
+                \draw[edge] (i0)--(i2)--(i4)--(i1)--(i3)--cycle;
+                \foreach \i in {0,...,4} {\draw[edge] (o\i)--(i\i);}
+                \draw[emphline] (o0)--(o1);
+                \foreach \i/\a/\b in {0/12/35,1/34/25,2/15/24,3/23/14,4/45/13} {
+                    \node[named] at (o\i) {\a};
+                    \node[named] at (i\i) {\b};
+                }
+            \end{tikzpicture}
+        \end{center}
+        \nopagebreak[4]
+        The heavy edge is \(12\,\text{--}\,34\).
+        Each label has exactly three disjoint two-element labels as neighbors.
+
+        Traverse the chosen edge from \(12\) to \(34\).
+        Every 5-cycle through it then has a unique order \(12,34,p,z,q,12\).
+        Here \(p\) is either \(15\) or \(25\), and \(q\) is either \(35\) or \(45\).
+        For each of these \(2\cdot2\) choices, the labels \(p\) and \(q\) share only the symbol \(5\).
+        Their union contains three symbols, so precisely two symbols remain.
+        Together these form the unique label \(z\) disjoint from both.
+        This \(z\) contains one symbol of \(12\) and one of \(34\), hence differs from both.
+        The four choices therefore give exactly the four cycles below.
+
+        \begin{center}
+            \begin{tabular}{cccl}
+                \toprule
+                \(p\) & \(q\) & \(z\) & 5-cycle in traversal order \\
+                \midrule
+                \(15\) & \(35\) & \(24\) & \(12,34,15,24,35,12\) \\
+                \(15\) & \(45\) & \(23\) & \(12,34,15,23,45,12\) \\
+                \(25\) & \(35\) & \(14\) & \(12,34,25,14,35,12\) \\
+                \(25\) & \(45\) & \(13\) & \(12,34,25,13,45,12\) \\
+                \bottomrule
+            \end{tabular}
+        \end{center}
+
+        The graph has \(\binom52=10\) vertices of degree three, hence \(15\) edges.
+        If \(N\) denotes the number of 5-cycles, count pairs consisting of an edge and a 5-cycle containing it.
+        Counting first by edge gives \(15\cdot4\), and counting first by cycle gives \(5N\).
+        Therefore \(N=12\).
+    \end{solution}
+
+    \subsection*{5(c)}
+    Let \(d_1,\ldots,d_n\) be positive integers, with \(n\ge2\).
+    Prove that there exists a tree with vertex degrees \(d_1,\ldots,d_n\) if and only if
+    \(\sum_{i=1}^{n}d_i=2n-2\).
+    \begin{solution}
+        \emph{Necessity.} If a tree has these degrees, it has \(n-1\) edges.
+        The degree-sum identity counts each edge twice, giving \(\sum_i d_i=2(n-1)\).
+
+        \emph{Sufficiency.} Assume that all the entries are positive and their sum is \(2n-2\).
+        We construct the tree by induction on \(n\).
+        For \(n=2\) the sum is two, so the only possibility is \((1,1)\), realized by a single edge.
+
+        Let \(n\ge3\).
+        A tree can be reduced by deleting a leaf, which removes one entry \(1\) and lowers its neighbor's degree by one.
+        The task is to show that the proposed sequence admits that operation before we have a tree.
+
+        \begin{enumerate}[leftmargin=*]
+  \item At least one entry equals \(1\).
+  If every entry were at least \(2\), their sum would be at least \(2n\), contradicting \(2n-2\).
+  \item Some other entry is at least \(2\).
+  Otherwise the sum would be \(n<2n-2\), since \(n>2\).
+  \item Choose \(i\) with \(d_i=1\) and \(j\) with \(d_j\ge2\).
+  Remove entry \(i\) and replace \(d_j\) by \(d_j-1\).
+  The remaining \(n-1\) entries are positive and their sum is
+  \[
+      (2n-2)-1-1=2n-4=2(n-1)-2.
+  \]
+        \end{enumerate}
+
+        The induction hypothesis now gives a tree \(T'\) on the remaining labels with these reduced degrees.
+        Add a new vertex labeled \(i\) and a single edge from \(i\) to \(j\).
+        The new vertex has degree one, and the degree at \(j\) is restored to \(d_j\).
+        Every other degree is unchanged.
+        The graph is connected, and a cycle cannot pass through a new vertex incident to just one edge.
+        Thus the resulting graph is a tree with precisely the prescribed degrees.
+
+        \emph{The construction on five labels.} Take \(d(a),d(b),d(c),d(d),d(e)=(3,2,1,1,1)\).
+        Their sum is \(8=2\cdot5-2\).
+        Remove \(e\) and lower \(b\) to degree one.
+        Next remove \(d\) and lower \(a\) to two, then remove \(c\) and lower \(a\) to one.
+        At the base case the tree is the edge \(ab\).
+        Reversing the three reductions attaches \(c\) to \(a\), \(d\) to \(a\), and \(e\) to \(b\).
+
+        \begin{center}
+            \begin{tikzpicture}
+                \coordinate (a) at (0,0);
+                \coordinate (b) at (1.65,0);
+                \coordinate (c) at (-1.15,0.7);
+                \coordinate (d) at (-1.15,-0.7);
+                \coordinate (e) at (2.8,0);
+                \draw[edge] (c)--(a)--(d) (a)--(b)--(e);
+                \foreach \v in {a,b,c,d,e} {\node[named] at (\v) {\(\v\)};}
+            \end{tikzpicture}
+        \end{center}
+        \nopagebreak[4]
+        Reading the degrees in label order recovers \(3,2,1,1,1\).
+    \end{solution}
+
+\end{document}
